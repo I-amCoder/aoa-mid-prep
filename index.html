@@ -160,24 +160,43 @@ main>section.cur{display:flex}
 .pg[disabled]{visibility:hidden}
 .pager.bot{border-top:1px solid var(--line);padding-top:22px}
 
+.menu{display:none;font:inherit;font-size:24px;line-height:1;border:none;background:transparent;color:#fff;padding:8px 12px;cursor:pointer;border-radius:5px}
+.menu:hover{background:#000}
+.shade{display:none}
 @media (max-width:860px){
-  .layout{grid-template-columns:1fr}
-  aside{position:relative;top:0;height:auto}
-  main{padding:14px 16px 60px}
-  h1,h2{font-size:32px}
+  .menu{display:block}
+  .top{padding:0 8px;justify-content:flex-start}
+  .top .brand{font-size:17px;margin-right:auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
   .top .brand small{display:none}
+  .btnrow{gap:2px;flex:none}
+  .mode{padding:6px 8px;font-size:13px}
+  .layout{grid-template-columns:minmax(0,1fr)}
+  main,section,.card{max-width:100%}
+  .sh{flex-direction:column;align-items:flex-start}
+  .arr td.lbl{white-space:normal;min-width:110px}
+  svg{max-width:100%;height:auto}
+  aside{position:fixed;top:56px;left:0;bottom:0;height:auto;width:min(280px,82vw);z-index:9;transform:translateX(-100%);transition:transform .25s ease;box-shadow:2px 0 12px rgba(0,0,0,.25)}
+  body.navopen aside{transform:none}
+  body.navopen .shade{display:block;position:fixed;inset:56px 0 0 0;background:rgba(0,0,0,.4);z-index:8}
+  body.navopen{overflow:hidden}
+  main{padding:14px 16px 60px}
+  h1,h2{font-size:30px}
+  h3{font-size:24px}
+  pre,.eq{margin:12px;outline-width:12px}
 }
 @media print{.top,aside,.pager{display:none}.layout{display:block}body.quiz .sol{filter:none}main>section{display:flex}}
 </style>
 </head>
 <body>
 <header class="top">
+  <button class="menu" id="menuBtn" type="button" aria-label="Open topics menu" aria-expanded="false">☰</button>
   <div class="brand"><b>AoA</b> Mid Prep<small>Analysis of Algorithms · Mariha Asad</small></div>
   <div class="btnrow">
     <button class="mode" id="quizBtn" type="button" aria-pressed="false" title="Blur every solution. Click a solution to reveal it.">Hide solutions</button>
     <button class="mode" id="modeBtn" type="button"></button>
   </div>
 </header>
+<div class="shade" id="shade"></div>
 <div class="layout">
 <aside aria-label="Topics">
   <div class="prog"><div class="bar"><i id="pbar"></i></div><span class="small muted" id="ptxt"></span></div>
@@ -1483,6 +1502,14 @@ for(int j=0; j&lt;i; j++)        <span class="cnt">Σ from j=0 to i−1</span></
   }
   btns.forEach(b=>b.onclick=()=>{const k=b.dataset.done;done[k]=!done[k];try{localStorage.setItem('aoa-done',JSON.stringify(done))}catch(e){}paint()});
   paint();
+
+  /* mobile menu */
+  const mBtn=$('menuBtn');
+  function setNav(open){document.body.classList.toggle('navopen',open);mBtn.setAttribute('aria-expanded',open);mBtn.textContent=open?'✕':'☰'}
+  mBtn.onclick=()=>setNav(!document.body.classList.contains('navopen'));
+  $('shade').onclick=()=>setNav(false);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')setNav(false)});
+  document.querySelector('aside').addEventListener('click',e=>{if(e.target.closest('a'))setNav(false)});
 
   /* one section at a time */
   const secs=[...document.querySelectorAll('main>section[id]')];
