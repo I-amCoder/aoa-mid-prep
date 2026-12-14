@@ -23,7 +23,7 @@
 }
 *{box-sizing:border-box}
 html,body{background:var(--bg);margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:20px}
+html{scroll-padding-top:20px}
 body{color:var(--ink);font-family:var(--f);font-size:16.5px;line-height:1.65}
 h1{font-size:1.9rem;font-weight:800;line-height:1.2;margin:0;text-wrap:balance}
 h2{font-size:1.5rem;font-weight:800;margin:0;text-wrap:balance}
@@ -54,7 +54,7 @@ aside a:hover{background:var(--soft)}
 aside a.on{background:var(--blue-soft);color:var(--blue)}
 aside a .tick{font-size:.8rem;color:var(--green);font-weight:800}
 
-main{padding:22px 24px 80px 32px;display:flex;flex-direction:column;gap:38px;min-width:0;max-width:1250px}
+main{padding:22px 24px 80px 32px;display:flex;flex-direction:column;gap:26px;min-width:0;max-width:1250px}
 section{display:flex;flex-direction:column;gap:16px;min-width:0}
 .sh{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--line);padding-bottom:10px}
 .sh .kick{font-size:.76rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
@@ -139,7 +139,19 @@ svg text{font-family:var(--f)}
   aside{position:relative;height:auto;border-right:none;border-bottom:1px solid var(--line)}
   main{padding:18px 14px 60px}
 }
-@media print{aside{display:none}.layout{display:block}body.quiz .sol{filter:none}}
+main>section{display:none}
+main>section.cur{display:flex}
+.pager{display:flex;justify-content:space-between;align-items:stretch;gap:12px}
+.pager .cnt{align-self:center;font-weight:800;color:var(--muted);font-size:.88rem;white-space:nowrap}
+.pg{font:inherit;display:flex;flex-direction:column;gap:1px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:8px 16px;border-radius:12px;cursor:pointer;min-width:0;max-width:42%;text-align:left}
+.pg.next{text-align:right;align-items:flex-end;border-color:var(--blue);background:var(--blue);color:var(--on-blue)}
+.pg small{font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
+.pg span{font-weight:800;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.pg:hover{border-color:var(--blue)}
+.pg[disabled]{visibility:hidden}
+.pager.bot{border-top:2px solid var(--line);padding-top:18px}
+@media (max-width:520px){.pg{max-width:46%;padding:8px 12px}.pager .cnt{display:none}}
+@media print{aside,.pager{display:none}.layout{display:block}body.quiz .sol{filter:none}main>section{display:flex}}
 </style>
 </head>
 <body>
@@ -177,6 +189,7 @@ svg text{font-family:var(--f)}
 </aside>
 
 <main>
+<div class="pager" id="pgTop"></div>
 
 <!-- ===================== MAP ===================== -->
 <section id="map">
@@ -1421,6 +1434,7 @@ for(int j=0; j&lt;i; j++)        <span class="cnt">Σ from j=0 to i−1</span></
   </div>
 </section>
 
+<div class="pager bot" id="pgBot"></div>
 </main>
 </div>
 
@@ -1452,10 +1466,39 @@ for(int j=0; j&lt;i; j++)        <span class="cnt">Σ from j=0 to i−1</span></
   btns.forEach(b=>b.onclick=()=>{const k=b.dataset.done;done[k]=!done[k];try{localStorage.setItem('aoa-done',JSON.stringify(done))}catch(e){}paint()});
   paint();
 
-  /* active nav */
+  /* one section at a time */
+  const secs=[...document.querySelectorAll('main>section[id]')];
   const links=[...document.querySelectorAll('aside a[href^="#"]')];
-  const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+en.target.id))}})},{rootMargin:'-20% 0px -70% 0px'});
-  document.querySelectorAll('main section[id]').forEach(s=>io.observe(s));
+  const title=sec=>{const l=links.find(l=>l.getAttribute('href')==='#'+sec.id);return l?l.childNodes[0].textContent.trim():sec.id};
+  function btn(sec,cls,lbl){return '<button class="pg '+cls+'" type="button" '+(sec?'data-go="'+sec.id+'"':'disabled')+'><small>'+lbl+'</small><span>'+(sec?title(sec):'')+'</span></button>'}
+  function show(hash){
+    const id=(hash||'').replace('#','');
+    const target=id?document.getElementById(id):null;
+    const sec=(target&&target.closest('main>section'))||secs[0];
+    secs.forEach(s=>s.classList.toggle('cur',s===sec));
+    links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+sec.id));
+    const i=secs.indexOf(sec),prev=secs[i-1],next=secs[i+1];
+    const html=btn(prev,'prev','← Previous')+'<span class="cnt">'+(i+1)+' / '+secs.length+'</span>'+btn(next,'next','Next →');
+    $('pgTop').innerHTML=html;$('pgBot').innerHTML=html;
+    if(target&&target!==sec){target.scrollIntoView({block:'start'})}else{window.scrollTo(0,0)}
+  }
+  function go(h){if(location.hash!==h)history.pushState(null,'',h);show(h)}
+  document.addEventListener('click',e=>{
+    if(document.body.classList.contains('quiz')&&e.target.closest('.sol:not(.shown)'))return;
+    const g=e.target.closest('[data-go]');
+    if(g){go('#'+g.dataset.go);return}
+    const a=e.target.closest('a[href^="#"]');
+    if(a){e.preventDefault();go(a.getAttribute('href'))}
+  });
+  window.addEventListener('popstate',()=>show(location.hash));
+  window.addEventListener('load',()=>show(location.hash));
+  document.addEventListener('keydown',e=>{
+    if(e.target.closest('input,textarea'))return;
+    const cur=secs.findIndex(s=>s.classList.contains('cur'));
+    if(e.key==='ArrowRight'&&secs[cur+1])go('#'+secs[cur+1].id);
+    if(e.key==='ArrowLeft'&&secs[cur-1])go('#'+secs[cur-1].id);
+  });
+  show(location.hash);
 })();
 </script>
 </body>
