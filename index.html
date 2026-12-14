@@ -1,0 +1,1462 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AoA Mid Prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#ffffff; --soft:#f6f7f9; --ink:#1f232b; --muted:#5d6472; --line:#e3e6ea;
+  --blue:#1865f2; --blue-soft:#edf3ff; --green:#0a8a2a; --green-soft:#e9f8ec;
+  --amber:#9a5300; --amber-soft:#fff5e3; --red:#c4321c; --red-soft:#fdecea;
+  --card:#ffffff; --on-blue:#ffffff;
+  --f:"Nunito","Segoe UI",system-ui,sans-serif; --mono:"JetBrains Mono",Consolas,monospace;
+}
+:root[data-mode="dark"]{
+  color-scheme:dark;
+  --bg:#11151b; --card:#181d25; --soft:#212732; --ink:#e8ebf1; --muted:#a2abba; --line:#2d3441;
+  --blue:#7aa7ff; --blue-soft:#1b2944; --green:#55d483; --green-soft:#15301f;
+  --amber:#ffb85c; --amber-soft:#30250f; --red:#ff806d; --red-soft:#3a1a16; --on-blue:#0b1426;
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg);margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{color:var(--ink);font-family:var(--f);font-size:16.5px;line-height:1.65}
+h1{font-size:1.9rem;font-weight:800;line-height:1.2;margin:0;text-wrap:balance}
+h2{font-size:1.5rem;font-weight:800;margin:0;text-wrap:balance}
+h3{font-size:1.08rem;font-weight:800;margin:0}
+h4{font-size:.95rem;font-weight:800;margin:6px 0 0;color:var(--blue)}
+p{margin:0}
+ul,ol{margin:0;padding-left:1.25em} li+li{margin-top:4px}
+a{color:var(--blue)}
+.muted{color:var(--muted)} .small{font-size:.9rem}
+b.k{color:var(--blue)}
+sup,sub{font-size:.72em;line-height:0}
+
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:100vh}
+aside{position:sticky;top:0;height:100vh;overflow-y:auto;border-right:1px solid var(--line);padding:22px 14px 40px 16px;background:var(--card)}
+.brand{font-weight:800;font-size:1.15rem;padding:0 8px}
+.brand small{display:block;font-size:.78rem;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.btnrow{display:flex;flex-wrap:wrap;gap:6px;margin:12px 8px 0}
+.mode{font:inherit;font-size:.82rem;font-weight:800;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:5px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.mode:hover{border-color:var(--blue)}
+.mode[aria-pressed="true"]{background:var(--amber-soft);border-color:var(--amber);color:var(--amber)}
+.prog{margin:16px 8px 8px;display:flex;flex-direction:column;gap:6px}
+.bar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+.navgrp{margin-top:14px}
+.navgrp .gl{font-size:.72rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);padding:0 8px 4px}
+aside a{display:flex;justify-content:space-between;gap:8px;align-items:center;text-decoration:none;color:var(--ink);font-weight:600;font-size:.93rem;padding:5px 10px;border-radius:8px}
+aside a:hover{background:var(--soft)}
+aside a.on{background:var(--blue-soft);color:var(--blue)}
+aside a .tick{font-size:.8rem;color:var(--green);font-weight:800}
+
+main{padding:22px 24px 80px 32px;display:flex;flex-direction:column;gap:38px;min-width:0;max-width:1250px}
+section{display:flex;flex-direction:column;gap:16px;min-width:0}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--line);padding-bottom:10px}
+.sh .kick{font-size:.76rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.done-btn{font:inherit;font-size:.86rem;font-weight:800;border:1.5px solid var(--line);background:var(--card);color:var(--muted);padding:6px 14px;border-radius:999px;cursor:pointer}
+.done-btn[aria-pressed="true"]{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+.lead{font-size:1.05rem;max-width:80ch}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:16px;align-items:start}
+.cards.wide{grid-template-columns:repeat(auto-fill,minmax(min(100%,540px),1fr))}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;background:var(--card);min-width:0}
+.card.span{grid-column:1/-1}
+.remember{background:var(--blue-soft);border-radius:10px;padding:10px 14px}
+.remember>b:first-child{color:var(--blue)}
+.tip{background:var(--amber-soft);border-radius:10px;padding:10px 14px}
+.tip>b:first-child{color:var(--amber)}
+.good{background:var(--green-soft);border-radius:10px;padding:10px 14px}
+.good>b:first-child{color:var(--green)}
+.fix{background:var(--red-soft);border-radius:10px;padding:8px 14px;font-size:.92rem}
+.fix>b:first-child{color:var(--red)}
+.star{color:var(--amber);letter-spacing:1px;white-space:nowrap}
+.pill{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:2px 9px;border-radius:999px;background:var(--blue-soft);color:var(--blue);vertical-align:middle}
+.pill.g{background:var(--green-soft);color:var(--green)}
+.pill.a{background:var(--amber-soft);color:var(--amber)}
+.pill.r{background:var(--red-soft);color:var(--red)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.88rem;font-weight:700}
+
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:middle}
+th{font-weight:800;background:var(--soft)}
+td.c,th.c{text-align:center}
+.arr td{font-family:var(--mono);text-align:center;border:1px solid var(--line);padding:5px 8px;min-width:42px}
+.arr td.hl{background:var(--amber-soft);color:var(--amber);font-weight:800}
+.arr td.ok{background:var(--green-soft);color:var(--green);font-weight:800}
+.arr td.lbl{border:none;text-align:left;font-family:var(--f);font-size:.85rem;color:var(--muted);min-width:0;white-space:nowrap}
+.mono{font-family:var(--mono)}
+pre{font-family:var(--mono);font-size:.86rem;background:var(--soft);border-radius:10px;padding:12px 14px;overflow-x:auto;margin:0;line-height:1.5}
+pre .cnt{color:var(--green);font-weight:700}
+pre .cm{color:var(--muted)}
+
+/* step lists: the thing to cram */
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:3px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:8px;margin:0;align-items:start}
+.steps li::before{content:counter(s);width:24px;height:24px;border-radius:50%;background:var(--blue-soft);color:var(--blue);font-weight:800;font-size:.78rem;display:grid;place-items:center;margin-top:3px}
+.steps li>span{font-family:var(--mono);font-size:.93rem;line-height:1.85}
+.steps li.why>span{font-family:var(--f);color:var(--muted);font-size:.92rem}
+.steps li.res::before{background:var(--green);color:var(--on-blue)}
+.steps li.res>span{color:var(--green);font-weight:800}
+.ans{font-weight:800;color:var(--green)}
+.eq{font-family:var(--mono);font-weight:700;font-size:1.05rem;color:var(--blue);background:var(--blue-soft);border-radius:10px;padding:10px 14px;text-align:center;overflow-x:auto}
+
+/* hide-solutions practice mode */
+body.quiz .sol{filter:blur(7px);cursor:pointer;user-select:none;transition:filter .15s}
+body.quiz .sol.shown{filter:none;cursor:auto;user-select:auto}
+.sol{position:relative}
+
+/* call stack */
+.stackrow{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+.stack{display:flex;flex-direction:column;gap:3px;min-width:210px}
+.frame{border:1.5px solid var(--blue);background:var(--blue-soft);border-radius:8px;padding:4px 10px;font-family:var(--mono);font-size:.85rem;display:flex;justify-content:space-between;gap:12px}
+.frame.base{border-color:var(--amber);background:var(--amber-soft)}
+.frame.main{border-color:var(--line);background:var(--soft)}
+.frame em{font-style:normal;color:var(--green);font-weight:700}
+.stack .cap{font-size:.78rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+
+/* tree level table */
+.lv td:last-child{font-family:var(--mono);color:var(--blue);font-weight:700}
+.lv td{font-family:var(--mono)}
+
+details{border:1px solid var(--line);border-radius:12px;background:var(--card);min-width:0}
+summary{cursor:pointer;list-style:none;padding:12px 16px;font-weight:800;display:flex;justify-content:space-between;gap:12px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"Show";font-size:.8rem;font-weight:800;color:var(--blue);flex:none;border:1.5px solid var(--blue-soft);padding:2px 10px;border-radius:999px}
+details[open] summary::after{content:"Hide"}
+details .body{padding:0 16px 16px;display:flex;flex-direction:column;gap:10px}
+.qlist{display:flex;flex-direction:column;gap:8px}
+svg text{font-family:var(--f)}
+
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr}
+  aside{position:relative;height:auto;border-right:none;border-bottom:1px solid var(--line)}
+  main{padding:18px 14px 60px}
+}
+@media print{aside{display:none}.layout{display:block}body.quiz .sol{filter:none}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside aria-label="Topics">
+  <div class="brand">AoA Mid Prep<small>Analysis of Algorithms · Mariha Asad</small></div>
+  <div class="btnrow">
+    <button class="mode" id="modeBtn" type="button"></button>
+    <button class="mode" id="quizBtn" type="button" aria-pressed="false" title="Blur every solution. Click a solution to reveal it.">Hide solutions</button>
+  </div>
+  <div class="prog"><div class="bar"><i id="pbar"></i></div><span class="small muted" id="ptxt"></span></div>
+  <div class="navgrp"><div class="gl">Start</div>
+    <a href="#map">Exam map</a><a href="#cram">One-page cram sheet</a></div>
+  <div class="navgrp"><div class="gl">Theory</div>
+    <a href="#t1" data-t="t1">Algorithm &amp; properties<span class="tick"></span></a>
+    <a href="#t2" data-t="t2">Time complexity<span class="tick"></span></a>
+    <a href="#t3" data-t="t3">O, Ω, θ definitions<span class="tick"></span></a>
+    <a href="#t4" data-t="t4">Solved bounds (Ex 1–5)<span class="tick"></span></a>
+    <a href="#t5" data-t="t5">True / False concepts<span class="tick"></span></a></div>
+  <div class="navgrp"><div class="gl">Code</div>
+    <a href="#c1" data-t="c1">Code snippets<span class="tick"></span></a></div>
+  <div class="navgrp"><div class="gl">Sorting</div>
+    <a href="#s1" data-t="s1">Bubble sort<span class="tick"></span></a>
+    <a href="#s2" data-t="s2">Selection sort<span class="tick"></span></a>
+    <a href="#s3" data-t="s3">Insertion sort<span class="tick"></span></a></div>
+  <div class="navgrp"><div class="gl">Correctness</div>
+    <a href="#li" data-t="li">Loop invariant<span class="tick"></span></a></div>
+  <div class="navgrp"><div class="gl">Recursion</div>
+    <a href="#r1" data-t="r1">Recursion &amp; call stack<span class="tick"></span></a>
+    <a href="#r2" data-t="r2">Build recurrence<span class="tick"></span></a>
+    <a href="#r3" data-t="r3">Substitution method<span class="tick"></span></a>
+    <a href="#r4" data-t="r4">Tree method<span class="tick"></span></a></div>
+  <div class="navgrp"><div class="gl">Practice</div>
+    <a href="#likely" data-t="likely">Likely exam Qs<span class="tick"></span></a></div>
+</aside>
+
+<main>
+
+<!-- ===================== MAP ===================== -->
+<section id="map">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <span class="pill">Mid Term · Analysis of Algorithms</span>
+    <h1>AoA mid: every step, exactly as in the slides</h1>
+    <p class="lead muted">Built from Lectures 1 to 14 and the two Correctness (FindMax) decks, matched to the topic list on the whiteboard. Each solved question copies the teacher's steps in order. Turn on <b>Hide solutions</b> (left) to test yourself: every solution blurs until you click it.</p>
+    <div class="tags"><span class="tag">Properties</span><span class="tag">O, Ω, θ</span><span class="tag">Code snippets</span><span class="tag">Bubble / Selection / Insertion</span><span class="tag">Loop invariant</span><span class="tag">Recursion + call stack</span><span class="tag">Substitution</span><span class="tag">Tree method</span></div>
+  </div>
+  <div class="cards">
+    <div class="card"><h3>Whiteboard topic list → where it is</h3>
+      <div class="tbl"><table>
+        <tr><th>Topic on board</th><th>Section</th></tr>
+        <tr><td>Algorithm (Properties, Time Complexity)</td><td><a href="#t1">Properties</a> · <a href="#t2">Time complexity</a></td></tr>
+        <tr><td>Growth of Function (O, Ω, θ)</td><td><a href="#t3">Definitions</a> · <a href="#t4">Ex 1–5</a></td></tr>
+        <tr><td>Code snippets (actual/exact time complexity)</td><td><a href="#c1">Code snippets</a></td></tr>
+        <tr><td>Bubble sort, Selection, Insertion</td><td><a href="#s1">Bubble</a> · <a href="#s2">Selection</a> · <a href="#s3">Insertion</a></td></tr>
+        <tr><td>Loop invariant</td><td><a href="#li">FindMax</a></td></tr>
+        <tr><td>Recursion (code, call stack, recurrence relation)</td><td><a href="#r1">Call stack</a> · <a href="#r2">Build T(n)</a></td></tr>
+        <tr><td>Recurrence relation solve: Substitution, Tree</td><td><a href="#r3">Substitution</a> · <a href="#r4">Tree</a></td></tr>
+      </table></div></div>
+    <div class="card"><h3>Written on top of the board</h3>
+      <div class="eq">T(n) = 3T(n/4) + n<sup>2</sup> &nbsp;,&nbsp; T(1) = 1</div>
+      <p>This is <b>Tree Method Example 3</b> from Lecture 13/14. It is very likely to come. Full solution: <a href="#tree3">Tree method → Example 3</a>. Answer: <span class="ans">O(n<sup>2</sup>)</span>.</p>
+      <div class="tip"><b>Also on the board:</b> "Approximated Time Complexity" next to Growth of Function. That means find O / Ω / θ using the definition with c and n<sub>0</sub>. "Actual / Exact" for code snippets means count every line (n+1, n …) and write f(n).</div>
+    </div>
+    <div class="card"><h3>Priority tonight</h3>
+      <div class="tbl"><table>
+        <tr><td><span class="star">★★★</span></td><td>Tree method (3T(n/4)+n², 2T(n/2)+n, 2T(n/2)+n²)</td></tr>
+        <tr><td><span class="star">★★★</span></td><td>Substitution method (5 examples)</td></tr>
+        <tr><td><span class="star">★★★</span></td><td>Sorting dry run + line counting f(n)</td></tr>
+        <tr><td><span class="star">★★★</span></td><td>Code snippet line counts</td></tr>
+        <tr><td><span class="star">★★</span></td><td>O, Ω, θ with c and n<sub>0</sub></td></tr>
+        <tr><td><span class="star">★★</span></td><td>Loop invariant: Init / Maint / Term</td></tr>
+        <tr><td><span class="star">★★</span></td><td>Call stack drawing (factorial, power)</td></tr>
+        <tr><td><span class="star">★</span></td><td>Properties, definitions, true/false</td></tr>
+      </table></div></div>
+  </div>
+</section>
+
+<!-- ===================== CRAM ===================== -->
+<section id="cram">
+  <div class="sh"><div><div class="kick">Last 15 minutes</div><h2>One-page cram sheet</h2></div></div>
+  <div class="cards">
+    <div class="card"><h3>Formulas you will use</h3>
+      <ul>
+        <li>Sum of natural numbers: <b class="mono">1+2+3+…+n = n(n+1)/2</b></li>
+        <li>Till n−1: <b class="mono">(n−1)(n−1+1)/2 = n(n−1)/2</b></li>
+        <li>GP: <b class="mono">ar<sup>0</sup>+ar<sup>1</sup>+…+ar<sup>k</sup> = a(r<sup>k+1</sup>−1)/(r−1)</b></li>
+        <li><b class="mono">2<sup>0</sup>+2<sup>1</sup>+…+2<sup>n−1</sup> = 2<sup>n</sup>−1</b></li>
+        <li>Infinite GP (r&lt;1): <b class="mono">Σ r<sup>i</sup> = 1/(1−r)</b></li>
+        <li><b class="mono">1 + 1/2 + 1/2<sup>2</sup> + … ≈ 2</b> (used in T(n/2)+n)</li>
+        <li><b class="mono">n/2<sup>k</sup> = 1 → n = 2<sup>k</sup> → k = log<sub>2</sub>n</b></li>
+        <li><b class="mono">n/4<sup>k</sup> = 1 → n = 4<sup>k</sup> → k = log<sub>4</sub>n</b></li>
+        <li><b class="mono">3<sup>log<sub>4</sub>n</sup> = n<sup>log<sub>4</sub>3</sup></b></li>
+        <li>Harmonic: <b class="mono">1 + 1/2 + 1/3 + … + 1/n ≈ log n</b></li>
+      </ul></div>
+    <div class="card"><h3>Loop counting rules</h3>
+      <div class="tbl"><table>
+        <tr><th>Loop</th><th>Header</th><th>Body</th><th>O</th></tr>
+        <tr><td class="mono">i=0; i&lt;n; i++</td><td class="mono">n+1</td><td class="mono">n</td><td>O(n)</td></tr>
+        <tr><td class="mono">i=0; i&lt;n; i=i+2</td><td class="mono">n/2+1</td><td class="mono">n/2</td><td>O(n)</td></tr>
+        <tr><td class="mono">i=1; i&lt;n; i=i*2</td><td class="mono">log n+1</td><td class="mono">log n</td><td>O(log<sub>2</sub>n)</td></tr>
+        <tr><td class="mono">i=n; i≥1; i=i/2</td><td class="mono">log n+1</td><td class="mono">log n</td><td>O(log<sub>2</sub>n)</td></tr>
+        <tr><td class="mono">nested n × n</td><td class="mono">n(n+1)</td><td class="mono">n·n</td><td>O(n<sup>2</sup>)</td></tr>
+        <tr><td class="mono">j&lt;i (triangle)</td><td class="mono">n(n+1)/2</td><td class="mono">n(n−1)/2</td><td>O(n<sup>2</sup>)</td></tr>
+      </table></div>
+      <div class="remember"><b>Rule:</b> header runs one more time than the body (the last check that fails).</div></div>
+    <div class="card"><h3>Results to remember</h3>
+      <div class="tbl"><table>
+        <tr><th>Recurrence</th><th>Answer</th></tr>
+        <tr><td class="mono">T(n)=T(n−1)+1</td><td class="ans">O(n)</td></tr>
+        <tr><td class="mono">T(n)=T(n−1)+n</td><td class="ans">O(n<sup>2</sup>)</td></tr>
+        <tr><td class="mono">T(n)=2T(n−1)+1</td><td class="ans">O(2<sup>n</sup>)</td></tr>
+        <tr><td class="mono">T(n)=T(n/2)+1</td><td class="ans">O(log n)</td></tr>
+        <tr><td class="mono">T(n)=T(n/2)+n</td><td class="ans">O(n)</td></tr>
+        <tr><td class="mono">T(n)=2T(n/2)+n</td><td class="ans">O(n log n)</td></tr>
+        <tr><td class="mono">T(n)=2T(n/2)+n<sup>2</sup></td><td class="ans">O(n<sup>2</sup>)</td></tr>
+        <tr><td class="mono">T(n)=3T(n/4)+n<sup>2</sup></td><td class="ans">O(n<sup>2</sup>)</td></tr>
+      </table></div>
+      <div class="tbl"><table>
+        <tr><th>Sort</th><th>Best</th><th>Worst</th></tr>
+        <tr><td>Bubble</td><td>O(n<sup>2</sup>)</td><td>O(n<sup>2</sup>)</td></tr>
+        <tr><td>Selection</td><td>O(n<sup>2</sup>)</td><td>O(n<sup>2</sup>)</td></tr>
+        <tr><td>Insertion</td><td class="ans">O(n)</td><td>O(n<sup>2</sup>)</td></tr>
+      </table></div></div>
+  </div>
+</section>
+
+<!-- ===================== T1 ===================== -->
+<section id="t1">
+  <div class="sh"><div><div class="kick">Lecture 1</div><h2>Algorithm and its properties</h2></div><button class="done-btn" data-done="t1" aria-pressed="false">Mark done</button></div>
+  <div class="cards">
+    <div class="card"><h3>Definition</h3>
+      <ul>
+        <li>An algorithm is a procedure that takes some values, or set of values, as <b>input</b> and produces some value, or set of values, as <b>output</b>.</li>
+        <li>An algorithm is thus a <b>sequence of steps</b> that transform the input into output.</li>
+        <li>A good understanding of algorithms is essential for a good understanding of the most basic element of computer science: programming.</li>
+        <li>An algorithm is a <b>mathematical entity</b>, which is independent of a specific programming language, machine, or compiler.</li>
+      </ul>
+      <h4>Why study algorithms?</h4>
+      <ul>
+        <li>To manage the time complexity</li>
+        <li>For efficiency</li>
+        <li>Some software/algorithms contain some complex portion (may be 10 or 100 lines) but they consume more time</li>
+        <li><b>80% of the execution time takes place in 20% of the code</b></li>
+        <li>Our purpose is best to deal with these complex portions</li>
+        <li>It may be very important for the success of the overall project that these sections of code be written in the most efficient manner possible.</li>
+        <li>We want to design good algorithms</li>
+      </ul></div>
+    <div class="card"><h3>6 Properties of an algorithm</h3>
+      <div class="remember"><b>Order:</b> Clear &amp; unambiguous · Well-defined inputs · Well-defined outputs · Finite-ness · Feasible · Language independent</div>
+      <ol>
+        <li><b>Clear and Unambiguous:</b> Each of its steps should be clear in all aspects and must lead to only one meaning.</li>
+        <li><b>Well-Defined Inputs:</b> It should have well-defined inputs. It may or may not take input.</li>
+        <li><b>Well-Defined Outputs:</b> It should produce at least 1 output.</li>
+        <li><b>Finite-ness:</b> It should terminate after a finite time. Infinite loops and recursion without base condition do not produce finite algorithms.</li>
+        <li><b>Feasible:</b> The algorithm must be simple, generic, and practical. It can be executed with the available resources.</li>
+        <li><b>Language Independent:</b> It must be just plain instructions that can be implemented in any language.</li>
+      </ol></div>
+    <div class="card"><h3>Example: making tea</h3>
+      <p><b>Unclear algorithm:</b> Boil some water → Add tea → Add sugar.</p>
+      <p class="muted small">Problem: different people may interpret these differently. How much water? How long should it boil? How much tea? How much sugar?</p>
+      <p><b>Clear and unambiguous:</b></p>
+      <ol class="small">
+        <li>Take 250 ml of water.</li><li>Boil the water for 2 minutes.</li><li>Add 1 teaspoon of tea leaves.</li><li>Boil for 3 minutes.</li><li>Add 2 teaspoons of sugar.</li><li>Add 50 ml of milk.</li><li>Boil for 2 minutes.</li><li>Pour the tea into a cup.</li>
+      </ol></div>
+  </div>
+</section>
+
+<!-- ===================== T2 ===================== -->
+<section id="t2">
+  <div class="sh"><div><div class="kick">Lecture 2</div><h2>Time complexity</h2></div><button class="done-btn" data-done="t2" aria-pressed="false">Mark done</button></div>
+  <div class="cards">
+    <div class="card"><h3>Time required by an algorithm</h3>
+      <ul>
+        <li><b>Best case:</b> Minimum time required for program execution</li>
+        <li><b>Average case:</b> Average time required for program execution</li>
+        <li><b>Worst case:</b> Maximum time required for program execution</li>
+      </ul>
+      <h4>What is time complexity?</h4>
+      <p>Time complexity of an algorithm/code is <b>not equal to the actual time</b> required to execute a particular code but <b>the number of times a statement executes</b>.</p>
+      <p class="small muted">Instead of measuring actual time required in executing each statement in the code, we consider how many times each statement executes.</p></div>
+    <div class="card"><h3>Counting example (Lecture 2)</h3>
+<pre>int main(){
+int n = 4;
+for(int i = 0; i &lt; n; i++ )   <span class="cnt">n+1</span>
+   cout &lt;&lt; "Hello world";      <span class="cnt">n</span>
+return 0;
+}</pre>
+      <div class="sol"><ol class="steps">
+        <li><span>Checks: 0&lt;4, 1&lt;4, 2&lt;4, 3&lt;4, 4&lt;4 (false) → 5 = n+1</span></li>
+        <li><span>cout runs 4 = n times</span></li>
+        <li class="res"><span>Total = n+1+n = 2n+1 = 9 (for n=4)</span></li>
+      </ol></div></div>
+    <div class="card"><h3>Classes of time complexity</h3>
+      <div class="tbl"><table>
+        <tr><th>Name</th><th>O</th><th>Meaning / examples</th></tr>
+        <tr><td>Constant</td><td>O(1)</td><td class="small">Independent of amount of data. Stack push/pop, queue enqueue/dequeue, insert node at start of linked list</td></tr>
+        <tr><td>Logarithmic</td><td>O(log n)</td><td class="small">Proportional to log of data. Binary search (sorted list), search a binary tree. log<sub>2</sub>8 = log<sub>2</sub>2<sup>3</sup> = 3</td></tr>
+        <tr><td>Linear</td><td>O(n)</td><td class="small">Directly proportional. Linear search, count items in a list, compare a pair of strings</td></tr>
+        <tr><td>Linearithmic</td><td>O(n log n)</td><td class="small">log of data multiplied by amount of data. Merge sort, quick sort</td></tr>
+        <tr><td>Quadratic</td><td>O(n<sup>2</sup>)</td><td class="small">Square of data. Bubble, insertion, selection sort, traverse a 2D array</td></tr>
+        <tr><td>Polynomial</td><td>O(n<sup>k</sup>)</td><td class="small">Data raised to the power of a constant</td></tr>
+        <tr><td>Exponential</td><td>O(k<sup>n</sup>)</td><td class="small">Constant raised to the power of data. N-Queen, Travelling Salesman</td></tr>
+      </table></div></div>
+  </div>
+</section>
+
+<!-- ===================== T3 ===================== -->
+<section id="t3">
+  <div class="sh"><div><div class="kick">Lecture 2 · Growth of a function</div><h2>Asymptotic notation: O, Ω, θ</h2></div><button class="done-btn" data-done="t3" aria-pressed="false">Mark done</button></div>
+  <div class="cards">
+    <div class="card"><h3>Asymptotic notation</h3>
+      <ul>
+        <li>The notation is used to describe the running time of an algorithm.</li>
+        <li>Convenient for describing the worst running time of an algorithm.</li>
+        <li>Asymptotic notation is bound to input size (depends on input size).</li>
+        <li><b>High level idea:</b> suppress constant factors and lower order terms. Constant factors are too system dependent; lower order terms are irrelevant for large inputs.</li>
+        <li>Example: <b class="mono">an<sup>2</sup> + bn + c</b> is just <b class="mono">O(n<sup>2</sup>)</b></li>
+      </ul>
+      <p class="small">Let an algorithm be f(n), n = input size. Define another function g(n). Three inequalities are possible: f(n) &lt; g(n), f(n) = g(n), f(n) &gt; g(n).</p></div>
+    <div class="card"><h3>The three definitions (write these exactly)</h3>
+      <p><span class="pill">Big-Oh (O)</span> <b>Upper bound</b> of f(n)</p>
+      <div class="eq">f(n) = O(g(n)) if there exist positive constants c and n<sub>0</sub> such that<br>0 ≤ f(n) ≤ c·g(n) for all n ≥ n<sub>0</sub></div>
+      <p><span class="pill g">Big-Omega (Ω)</span> <b>Lower bound</b> of f(n)</p>
+      <div class="eq">f(n) = Ω(g(n)) if there exist positive constants c and n<sub>0</sub> such that<br>0 ≤ c·g(n) ≤ f(n) for all n ≥ n<sub>0</sub></div>
+      <p><span class="pill a">Big-Theta (θ)</span> <b>Tight bound</b> of f(n)</p>
+      <div class="eq">f(n) = θ(g(n)) if there exist positive constants c<sub>1</sub>, c<sub>2</sub> and n<sub>0</sub> such that<br>0 ≤ c<sub>1</sub>·g(n) ≤ f(n) ≤ c<sub>2</sub>·g(n) for all n ≥ n<sub>0</sub></div></div>
+    <div class="card"><h3>Graphs (draw these if asked)</h3>
+      <svg viewBox="0 0 600 190" width="100%" role="img" aria-label="Graphs of O, Omega and Theta">
+        <g fill="none" stroke-width="2">
+          <g transform="translate(10,10)">
+            <path d="M15 150 V10 M15 150 H185" stroke="var(--muted)"/>
+            <path d="M15 120 C60 100 110 60 180 20" stroke="var(--blue)"/>
+            <path d="M15 105 C50 140 60 60 90 95 C120 120 150 80 180 65" stroke="var(--ink)"/>
+            <path d="M80 150 V80" stroke="var(--muted)" stroke-dasharray="4 4"/>
+            <text x="140" y="18" fill="var(--blue)" stroke="none" font-size="13">c·g(n)</text>
+            <text x="150" y="62" fill="var(--ink)" stroke="none" font-size="13">f(n)</text>
+            <text x="72" y="167" fill="var(--muted)" stroke="none" font-size="12">n₀</text>
+            <text x="45" y="185" fill="var(--ink)" stroke="none" font-size="13" font-weight="800">f(n) = O(g(n))</text>
+          </g>
+          <g transform="translate(205,10)">
+            <path d="M15 150 V10 M15 150 H185" stroke="var(--muted)"/>
+            <path d="M15 130 C60 125 120 100 180 75" stroke="var(--green)"/>
+            <path d="M15 105 C40 150 60 110 85 100 C120 80 150 40 180 25" stroke="var(--ink)"/>
+            <path d="M75 150 V108" stroke="var(--muted)" stroke-dasharray="4 4"/>
+            <text x="140" y="95" fill="var(--green)" stroke="none" font-size="13">c·g(n)</text>
+            <text x="150" y="22" fill="var(--ink)" stroke="none" font-size="13">f(n)</text>
+            <text x="67" y="167" fill="var(--muted)" stroke="none" font-size="12">n₀</text>
+            <text x="45" y="185" fill="var(--ink)" stroke="none" font-size="13" font-weight="800">f(n) = Ω(g(n))</text>
+          </g>
+          <g transform="translate(400,10)">
+            <path d="M15 150 V10 M15 150 H185" stroke="var(--muted)"/>
+            <path d="M15 110 C70 90 120 50 180 15" stroke="var(--amber)"/>
+            <path d="M15 135 C70 125 120 105 180 85" stroke="var(--amber)"/>
+            <path d="M15 95 C40 150 60 100 80 110 C110 100 150 70 180 50" stroke="var(--ink)"/>
+            <path d="M70 150 V108" stroke="var(--muted)" stroke-dasharray="4 4"/>
+            <text x="135" y="18" fill="var(--amber)" stroke="none" font-size="12">c₂·g(n)</text>
+            <text x="135" y="112" fill="var(--amber)" stroke="none" font-size="12">c₁·g(n)</text>
+            <text x="150" y="58" fill="var(--ink)" stroke="none" font-size="12">f(n)</text>
+            <text x="62" y="167" fill="var(--muted)" stroke="none" font-size="12">n₀</text>
+            <text x="45" y="185" fill="var(--ink)" stroke="none" font-size="13" font-weight="800">f(n) = θ(g(n))</text>
+          </g>
+        </g>
+      </svg>
+      <p class="small muted">After n<sub>0</sub>: in O, f(n) stays below c·g(n). In Ω, f(n) stays above c·g(n). In θ, f(n) stays between c<sub>1</sub>·g(n) and c<sub>2</sub>·g(n).</p></div>
+  </div>
+</section>
+
+<!-- ===================== T4 ===================== -->
+<section id="t4">
+  <div class="sh"><div><div class="kick">Lecture 3/4 · Approximated time complexity</div><h2>Solved bounds: Examples 1 to 5</h2></div><button class="done-btn" data-done="t4" aria-pressed="false">Mark done</button></div>
+  <div class="cards wide">
+    <div class="card"><h3>Example 1: f(n) = 2n + 3</h3>
+      <h4>Upper bound (Big-Oh)</h4>
+      <div class="sol"><ol class="steps">
+        <li><span>f(n) = O(g(n)) if there exist positive constants c and n₀ such that 0 ≤ f(n) ≤ c·g(n) for all n ≥ n₀</span></li>
+        <li><span>2n + 3 ≤ 2n + 3n</span></li>
+        <li><span>2n + 3 ≤ 5n &nbsp;&nbsp;(check n=1: 5 ≤ 5 ✓)</span></li>
+        <li class="why"><span>(the slide also writes 2n + 3 ≤ 10n for all n ≥ 1 with c = 10; any bigger c works)</span></li>
+        <li><span>c = 5 (or 10), g(n) = n, n₀ = 1</span></li>
+        <li class="res"><span>So f(n) = O(n)</span></li>
+        <li class="why"><span>Also true: f(n) = O(n²), O(n³) (anything higher). NOT O(log n) (lower).</span></li>
+      </ol></div>
+      <h4>Lower bound (Big-Omega)</h4>
+      <div class="sol"><ol class="steps">
+        <li><span>f(n) = Ω(g(n)) if there exist positive constants c and n₀ such that 0 ≤ c·g(n) ≤ f(n) for all n ≥ n₀</span></li>
+        <li><span>2n + 3 ≥ 1 * n for all n ≥ 1</span></li>
+        <li><span>c = 1, g(n) = n</span></li>
+        <li class="res"><span>So f(n) = Ω(n)</span></li>
+        <li class="why"><span>Also true: Ω(log n) (anything lower). NOT Ω(n²).</span></li>
+      </ol></div>
+      <h4>Tight bound (Big-Theta)</h4>
+      <div class="sol"><ol class="steps">
+        <li><span>f(n) = θ(g(n)) if there exist positive constants c₁, c₂ and n₀ such that 0 ≤ c₁·g(n) ≤ f(n) ≤ c₂·g(n) for all n ≥ n₀</span></li>
+        <li><span>1 * n ≤ 2n + 3 ≤ 5 * n for all n ≥ 1</span></li>
+        <li><span>When c₁ = 1, c₂ = 5, g(n) = n</span></li>
+        <li class="res"><span>So f(n) = θ(n)</span></li>
+        <li class="why"><span>We cannot use any other thing except n here. f(n) = θ(n²) is wrong.</span></li>
+      </ol></div></div>
+
+    <div class="card"><h3>Example 2: f(n) = 2n² + 3n + 4</h3>
+      <h4>Big-Oh</h4>
+      <div class="sol"><ol class="steps">
+        <li><span>2n² + 3n + 4 ≤ 2n² + 3n² + 4n²</span></li>
+        <li><span>2n² + 3n + 4 ≤ 9n² for all n ≥ 1</span></li>
+        <li><span>c = 9, g(n) = n²</span></li>
+        <li class="res"><span>So f(n) = O(n²)</span></li>
+      </ol></div>
+      <h4>Big-Omega</h4>
+      <div class="sol"><ol class="steps">
+        <li><span>2n² + 3n + 4 ≥ 1 * n² for all n ≥ 1</span></li>
+        <li><span>c = 1, g(n) = n²</span></li>
+        <li class="res"><span>So f(n) = Ω(n²)</span></li>
+      </ol></div>
+      <h4>Big-Theta</h4>
+      <div class="sol"><ol class="steps">
+        <li><span>1 * n² ≤ 2n² + 3n + 4 ≤ 9 * n² for all n ≥ 1</span></li>
+        <li><span>When c₁ = 1, c₂ = 9, g(n) = n²</span></li>
+        <li class="res"><span>So f(n) = θ(n²)</span></li>
+      </ol></div>
+      <div class="fix"><b>Slide typo:</b> the slide writes "c₂ = 2" and "2n + 3n + 4" in the θ line. Correct is c₂ = 9 and 2n² + 3n + 4, as above.</div></div>
+
+    <div class="card"><h3>Example 3: f(n) = n² log n + n</h3>
+      <div class="sol"><ol class="steps">
+        <li><span>1 * n² log n ≤ n² log n + n ≤ 10 n² log n for all n ≥ 1</span></li>
+        <li><span>When c₁ = 1, c₂ = 10, g(n) = n² log n</span></li>
+        <li class="res"><span>So f(n) = θ(n² log n)</span></li>
+        <li class="res"><span>f(n) = O(n² log n)</span></li>
+        <li class="res"><span>f(n) = Ω(n² log n)</span></li>
+      </ol></div>
+      <div class="remember"><b>Shortcut:</b> if you find θ, then O and Ω are the same g(n).</div></div>
+
+    <div class="card"><h3>Example 4: f(n) = n!</h3>
+      <div class="sol"><ol class="steps">
+        <li><span>1 ≤ n! ≤ n*n*n*…*n for all n ≥ 1</span></li>
+        <li><span>1 ≤ 1*2*3*4*….*n ≤ n*n*n*…*n</span></li>
+        <li><span>1 ≤ n! ≤ nⁿ</span></li>
+        <li><span>When c₁ = 1, c₂ = 1, g(n) = ?</span></li>
+        <li class="res"><span>So f(n) = O(nⁿ)</span></li>
+        <li class="res"><span>f(n) = Ω(1)</span></li>
+        <li class="why"><span>We are not getting a single value of g(n) so we cannot find θ.</span></li>
+      </ol></div></div>
+
+    <div class="card"><h3>Example 5: f(n) = log n!</h3>
+      <div class="sol"><ol class="steps">
+        <li><span>1 ≤ n! ≤ n*n*n*…*n for all n ≥ 1</span></li>
+        <li><span>log 1 ≤ log(1*2*3*4*….*n) ≤ log(n*n*n*…*n)</span></li>
+        <li><span>0 ≤ log n! ≤ log nⁿ</span></li>
+        <li><span>When c₁ = 1, c₂ = 1, g(n) = ?</span></li>
+        <li class="res"><span>So f(n) = O(log nⁿ) which is O(n log n)</span></li>
+        <li class="res"><span>f(n) = Ω(1)</span></li>
+        <li class="why"><span>(log nⁿ = n log n). Again no single g(n), so no θ.</span></li>
+      </ol></div></div>
+  </div>
+</section>
+
+<!-- ===================== T5 ===================== -->
+<section id="t5">
+  <div class="sh"><div><div class="kick">Lecture 12 · Important concepts</div><h2>True / False with O, Ω, θ</h2></div><button class="done-btn" data-done="t5" aria-pressed="false">Mark done</button></div>
+  <div class="cards">
+    <div class="card"><h3>n = O(n³) → <span class="ans">True</span></h3>
+      <ul><li>F(n) ≤ g(n) → n ≤ n³</li><li>O (big-oh) is the upper bound</li><li>n³ is a higher complexity term than n, so it will remain greater than n</li></ul></div>
+    <div class="card"><h3>n = Ω(n³) → <span style="color:var(--red)">False</span></h3>
+      <ul><li>F(n) ≥ g(n) → n ≥ n³</li><li>Ω (big-omega) is the lower bound</li><li>n³ is a higher complexity term than n, so n³ cannot be less than n</li><li>Therefore it cannot be a lower bound</li></ul></div>
+    <div class="card"><h3>n = θ(n³) → <span style="color:var(--red)">False</span></h3>
+      <ul><li>θ (big-theta) is the tight bound</li><li>n³ is a higher complexity term than n</li><li>For θ, the complexity term should be neither lower nor higher</li><li>n³ is not equal to n, hence n ≠ θ(n³)</li></ul></div>
+    <div class="card"><h3>Another example</h3>
+      <div class="tbl"><table>
+        <tr><td class="mono">n² = O(log n)</td><td style="color:var(--red);font-weight:800">False</td></tr>
+        <tr><td class="mono">n² = Ω(log n)</td><td class="ans">True</td></tr>
+        <tr><td class="mono">n² = θ(log n)</td><td style="color:var(--red);font-weight:800">False</td></tr>
+      </table></div>
+      <div class="remember"><b>Rule:</b> f = O(bigger or same) ✓ · f = Ω(smaller or same) ✓ · f = θ(only same) ✓</div></div>
+  </div>
+</section>
+
+<!-- ===================== C1 ===================== -->
+<section id="c1">
+  <div class="sh"><div><div class="kick">Lectures 3/4, 5, 6 · Actual / exact time complexity</div><h2>Code snippets: count every line</h2></div><button class="done-btn" data-done="c1" aria-pressed="false">Mark done</button></div>
+  <div class="cards">
+    <div class="card"><h3>Snippet 1: i++</h3>
+<pre>for(i=0; i&lt;n; i++)        <span class="cnt">n+1</span>
+{
+    stmt;                   <span class="cnt">n</span>
+}</pre>
+      <div class="sol"><ol class="steps"><li><span>f(n) = n+1+n = 2n+1</span></li><li class="res"><span>So f(n) = O(n)</span></li></ol></div></div>
+    <div class="card"><h3>Snippet 2: i--</h3>
+<pre>for(i=n; i&gt;0; i--)        <span class="cnt">n+1</span>
+{
+    stmt;                   <span class="cnt">n</span>
+}</pre>
+      <div class="sol"><ol class="steps"><li><span>f(n) = n+1+n = 2n+1</span></li><li class="res"><span>So f(n) = O(n)</span></li></ol></div></div>
+    <div class="card"><h3>Snippet 3: i = i+2</h3>
+<pre>for(i=0; i&lt;n; i=i+2)      <span class="cnt">n/2+1</span>
+{
+    stmt;                   <span class="cnt">n/2</span>
+}</pre>
+      <div class="sol"><ol class="steps"><li><span>f(n) = n/2+1+n/2 = n+1</span></li><li class="res"><span>So f(n) = O(n)</span></li></ol></div></div>
+    <div class="card"><h3>Snippet 4: i = i*2</h3>
+<pre>for(i=1; i&lt;n; i=i*2)
+{
+    stmt;
+}</pre>
+      <div class="tbl"><table class="small"><tr><th>iteration</th><th>i</th></tr><tr><td>1</td><td class="mono">1</td></tr><tr><td>2</td><td class="mono">1*2 = 2</td></tr><tr><td>3</td><td class="mono">2*2 = 2²</td></tr><tr><td>4</td><td class="mono">2²*2 = 2³</td></tr><tr><td>…</td><td class="mono">2ᵏ</td></tr></table></div>
+      <div class="sol"><ol class="steps">
+        <li><span>Loop stops when i ≥ n</span></li>
+        <li><span>i = 2ᵏ</span></li>
+        <li><span>2ᵏ ≥ n → take 2ᵏ = n</span></li>
+        <li><span>k = log₂n</span></li>
+        <li class="res"><span>O(log₂n)</span></li>
+      </ol></div></div>
+    <div class="card"><h3>Snippet 5: i = i/2</h3>
+<pre>for(i=n; i≥1; i=i/2)
+{
+    stmt;
+}</pre>
+      <div class="tbl"><table class="small"><tr><th>iteration</th><th>i</th></tr><tr><td>1</td><td class="mono">n</td></tr><tr><td>2</td><td class="mono">n/2</td></tr><tr><td>3</td><td class="mono">n/2²</td></tr><tr><td>4</td><td class="mono">n/2³</td></tr><tr><td>…</td><td class="mono">n/2ᵏ</td></tr></table></div>
+      <div class="sol"><ol class="steps">
+        <li><span>Loop stops when i &lt; 1</span></li>
+        <li><span>n/2ᵏ &lt; 1 → take n/2ᵏ = 1</span></li>
+        <li><span>n = 2ᵏ</span></li>
+        <li><span>k = log₂n</span></li>
+        <li class="res"><span>O(log₂n)</span></li>
+      </ol></div></div>
+    <div class="card"><h3>Snippet 6 (trick): i=0; i=i*2</h3>
+<pre>for(i=0; i&lt;n; i=i*2)
+{
+    stmt;
+}</pre>
+      <div class="sol"><p><b>Answer:</b> i starts at 0, and 0*2 = 0, so i never grows. 0 &lt; n is always true → <b>infinite loop</b>. It is not a valid algorithm (violates <b>finite-ness</b>).</p></div></div>
+    <div class="card"><h3>Nested 1: n × n</h3>
+<pre>for(int i=0; i&lt;n; i++)        <span class="cnt">n+1</span>
+{
+  for(int j=0; j&lt;n; j++)      <span class="cnt">n*(n+1)</span>
+  { stmt; }                    <span class="cnt">n*n</span>
+}</pre>
+      <div class="sol"><ol class="steps">
+        <li><span>f(n) = n+1 + n*(n+1) + n*n</span></li>
+        <li><span>f(n) = n+1 + n²+n + n² = 2n² + 2n + 1</span></li>
+        <li class="res"><span>f(n) = O(n²)</span></li>
+      </ol></div>
+      <p class="small muted">(Lecture 3/4 writes this as f(n) = n+1 + n² + 1 + n² = 2n² + n + 2 → O(n²). Same answer.)</p></div>
+    <div class="card"><h3>Nested 2: n × log n</h3>
+<pre>for(int i=0; i&lt;n; i++)        <span class="cnt">n+1</span>
+{
+  for(int j=1; j&lt;n; j=j*2)    <span class="cnt">n*(log₂n+1)</span>
+  { stmt; }                    <span class="cnt">n*log₂n</span>
+}</pre>
+      <div class="sol"><ol class="steps">
+        <li><span>f(n) = n+1 + n*(log n+1) + n*log n</span></li>
+        <li class="res"><span>f(n) = O(n log₂n)</span></li>
+      </ol></div></div>
+    <div class="card"><h3>Nested 3: j &lt; i (triangle)</h3>
+<pre>for(int i=0; i&lt;n; i++)        <span class="cnt">n+1</span>
+{
+  for(int j=0; j&lt;i; j++)      <span class="cnt">n*(n+1)/2</span>
+  { stmt; }                    <span class="cnt">n*(n-1)/2</span>
+}</pre>
+      <div class="tbl"><table class="small"><tr><th>i</th><th>stmt</th><th>header</th></tr>
+        <tr><td>0</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>2</td></tr><tr><td>2</td><td>2</td><td>3</td></tr><tr><td>3</td><td>3</td><td>4</td></tr><tr><td>4</td><td>4</td><td>5</td></tr><tr><td>5</td><td>5</td><td>6</td></tr><tr><td>n</td><td>n</td><td>n+1</td></tr></table></div>
+      <div class="sol"><ol class="steps">
+        <li><span>For stmt: 0+1+2+3+4+5 = 15</span></li>
+        <li><span>For header: 1+2+3+4+5+6 = 21</span></li>
+        <li><span>n*(n+1)/2 is the formula of sum of natural numbers</span></li>
+        <li><span>f(n) = n+1 + n(n+1)/2 + n(n−1)/2</span></li>
+        <li class="res"><span>f(n) = O(n²)</span></li>
+      </ol></div></div>
+    <div class="card"><h3>Nested 4: j = j + i (harmonic)</h3>
+<pre>for(int i=1; i&lt;=n; i++)       <span class="cnt">n+1</span>
+{
+  for(int j=1; j&lt;=n; j=j+i)   <span class="cnt">n*(log n+1)</span>
+  { stmt; }                    <span class="cnt">n*log n</span>
+}</pre>
+      <div class="tbl"><table class="small"><tr><th>i</th><th>loop</th><th>header</th></tr>
+        <tr><td>1</td><td>n</td><td>n+1</td></tr><tr><td>2</td><td>n/2</td><td>n/2+1</td></tr><tr><td>3</td><td>n/3</td><td>n/3+1</td></tr><tr><td>4</td><td>n/4</td><td>n/4+1</td></tr><tr><td>5</td><td>n/5</td><td>n/5+1</td></tr><tr><td>n</td><td>n/n</td><td>n/n+1</td></tr></table></div>
+      <div class="sol"><ol class="steps">
+        <li><span>Loop executes (n + n/2 + n/3 + n/4 + n/5 + … + n/n)</span></li>
+        <li><span>= n(1 + 1/2 + 1/3 + 1/4 + 1/5 + … + 1/n) : Harmonic series</span></li>
+        <li><span>Harmonic series ≈ log n → n log n</span></li>
+        <li class="res"><span>f(n) = n+1 + n(log n+1) + n log n = O(n log n)</span></li>
+      </ol></div></div>
+    <div class="card"><h3>Slide exercise: give the O of each loop</h3>
+      <div class="sol"><div class="tbl"><table>
+        <tr><td class="mono">for(i=0; i&lt;n; i++)</td><td class="ans">O(n)</td></tr>
+        <tr><td class="mono">for(i=0; i&lt;n; i=i+2)</td><td class="ans">O(n)</td></tr>
+        <tr><td class="mono">for(i=n; i&gt;1; i--)</td><td class="ans">O(n)</td></tr>
+        <tr><td class="mono">for(i=1; i&lt;n; i=i*2)</td><td class="ans">O(log₂n)</td></tr>
+        <tr><td class="mono">for(i=1; i&lt;n; i=i*3)</td><td class="ans">O(log₃n)</td></tr>
+        <tr><td class="mono">for(i=n; i&gt;1; i=i/2)</td><td class="ans">O(log₂n)</td></tr>
+      </table></div></div></div>
+    <div class="card"><h3>Space complexity (Lecture 6)</h3>
+      <ul>
+        <li>Maximum amount of space required on heap during the execution of a program</li>
+        <li><b>Space = fixed space + variable space</b></li>
+        <li><b>Fixed space:</b> space needed for the variables, constants and arrays</li>
+        <li><b>Variable space:</b> space needed for stack and dynamic memory allocation</li>
+      </ul>
+      <div class="tbl"><table>
+        <tr><td class="mono">int arr[1000];</td><td>4000 bytes</td><td>O(1)</td></tr>
+        <tr><td class="mono">int *arr1 = new int[n];</td><td></td><td>O(n)</td></tr>
+        <tr><td class="mono">int **arr2 = new int*[n];</td><td class="small muted">(2D, n×n)</td><td>O(n²)</td></tr>
+      </table></div></div>
+  </div>
+</section>
+
+<!-- ===================== S1 BUBBLE ===================== -->
+<section id="s1">
+  <div class="sh"><div><div class="kick">Lecture 7</div><h2>Bubble sort: run + analysis</h2></div><button class="done-btn" data-done="s1" aria-pressed="false">Mark done</button></div>
+  <div class="cards wide">
+    <div class="card"><h3>Code and idea</h3>
+<pre>for(int i=n-1; i&gt;=1; i--)
+{
+  for(int j=0; j&lt;i; j++)
+  {
+    if(arr[j] &gt; arr[j+1])
+    {
+      swap(arr[j], arr[j+1]);
+    }
+  }
+}</pre>
+      <ul>
+        <li>It works by repeatedly <b>swapping the adjacent elements</b> if they are in wrong order.</li>
+        <li>After one iteration of the outer loop, one element comes to its actual (sorted) place, i.e. the <b>largest element comes at n−1 index</b>.</li>
+      </ul></div>
+    <div class="card"><h3>Dry run: 35 18 73 40 20 (n = 5)</h3>
+      <div class="sol" style="display:flex;flex-direction:column;gap:10px">
+      <p class="small"><b>i = 4</b> (j = 0..3)</p>
+      <div class="tbl"><table class="arr">
+        <tr><td>35</td><td>18</td><td>73</td><td>40</td><td>20</td><td class="lbl">start</td></tr>
+        <tr><td class="hl">18</td><td class="hl">35</td><td>73</td><td>40</td><td>20</td><td class="lbl">j=0: 35&gt;18 swap</td></tr>
+        <tr><td>18</td><td>35</td><td>73</td><td>40</td><td>20</td><td class="lbl">j=1: 35&gt;73 no</td></tr>
+        <tr><td>18</td><td>35</td><td class="hl">40</td><td class="hl">73</td><td>20</td><td class="lbl">j=2: 73&gt;40 swap</td></tr>
+        <tr><td>18</td><td>35</td><td>40</td><td class="hl">20</td><td class="ok">73</td><td class="lbl">j=3: 73&gt;20 swap</td></tr>
+      </table></div>
+      <p class="small"><b>i = 3</b> (j = 0..2)</p>
+      <div class="tbl"><table class="arr">
+        <tr><td>18</td><td>35</td><td>40</td><td>20</td><td class="ok">73</td><td class="lbl">j=0: 18&gt;35 no</td></tr>
+        <tr><td>18</td><td>35</td><td>40</td><td>20</td><td class="ok">73</td><td class="lbl">j=1: 35&gt;40 no</td></tr>
+        <tr><td>18</td><td>35</td><td class="hl">20</td><td class="ok">40</td><td class="ok">73</td><td class="lbl">j=2: 40&gt;20 swap</td></tr>
+      </table></div>
+      <p class="small"><b>i = 2</b> (j = 0..1)</p>
+      <div class="tbl"><table class="arr">
+        <tr><td>18</td><td>35</td><td>20</td><td class="ok">40</td><td class="ok">73</td><td class="lbl">j=0: 18&gt;35 no</td></tr>
+        <tr><td>18</td><td class="hl">20</td><td class="ok">35</td><td class="ok">40</td><td class="ok">73</td><td class="lbl">j=1: 35&gt;20 swap</td></tr>
+      </table></div>
+      <p class="small"><b>i = 1</b> (j = 0)</p>
+      <div class="tbl"><table class="arr">
+        <tr><td class="ok">18</td><td class="ok">20</td><td class="ok">35</td><td class="ok">40</td><td class="ok">73</td><td class="lbl">j=0: 18&gt;20 no → sorted</td></tr>
+      </table></div></div></div>
+
+    <div class="card"><h3>Analysis: count every line</h3>
+<pre>for(int i=n-1; i&gt;=1; i--)            <span class="cnt">n</span>
+{
+  for(int j=0; j&lt;i; j++)            <span class="cnt">(n*(n+1)/2) - 1</span>
+  {
+    if(arr[j] &gt; arr[j+1])           <span class="cnt">n*(n-1)/2</span>
+    {
+      swap(arr[j], arr[j+1]);       <span class="cnt">n*(n-1)/2</span>
+    }
+  }
+}</pre>
+      <div class="tbl"><table class="small"><tr><th>i</th><th>stmt</th><th>header</th></tr>
+        <tr><td>1</td><td>1</td><td>2</td></tr><tr><td>2</td><td>2</td><td>3</td></tr><tr><td>3</td><td>3</td><td>4</td></tr><tr><td>n−1</td><td>n−1</td><td>n</td></tr></table></div>
+      <p class="small muted">Helping slide: i = 1 → inner statements run for j=0 (1 time); i = 2 → j=0,1 (2 times); i = 3 → j=0,1,2 (3 times); i = 4 → j=0,1,2,3 (4 times).</p>
+      <div class="sol"><ol class="steps">
+        <li class="why"><span>Why outer = n: i goes n−1 … 1 (n−1 true checks) + 1 false check = n.</span></li>
+        <li><span>1 + 2 + 3 + … + n = sum of natural numbers = n*(n+1)/2</span></li>
+        <li><span>If n = n−1, put in formula: (n−1)*(n−1+1)/2 = n*(n−1)/2 → for stmt (if, swap)</span></li>
+        <li><span>Header sums 2+3+…+n = n(n+1)/2 − 1</span></li>
+        <li><span>f(n) = n + (n*(n+1)/2) − 1 + n*(n−1)/2 + n*(n−1)/2</span></li>
+        <li><span>f(n) = n + (n² + n)/2 − 1 + (n² − n)</span></li>
+        <li><span>f(n) = (3/2)n² + (1/2)n − 1</span></li>
+        <li class="res"><span>f(n) = O(n²)</span></li>
+      </ol></div></div>
+
+    <div class="card"><h3>Bounds by definition (slide asks for this)</h3>
+      <p class="small muted">"Here you are required to use the definition of big-o, big-omega, big-theta to find upper bound, lower bound and average bound respectively." f(n) = 1.5n² + 0.5n − 1.</p>
+      <div class="sol"><ol class="steps">
+        <li><span><b>O:</b> 1.5n² + 0.5n − 1 ≤ 1.5n² + 0.5n²</span></li>
+        <li><span>1.5n² + 0.5n − 1 ≤ 2n² for all n ≥ 1</span></li>
+        <li class="res"><span>c = 2, n₀ = 1, g(n) = n² → f(n) = O(n²)</span></li>
+        <li><span><b>Ω:</b> 1.5n² + 0.5n − 1 ≥ 1 * n² for all n ≥ 1 (n=1: 1 ≥ 1 ✓)</span></li>
+        <li class="res"><span>c = 1, n₀ = 1, g(n) = n² → f(n) = Ω(n²)</span></li>
+        <li><span><b>θ:</b> 1 * n² ≤ 1.5n² + 0.5n − 1 ≤ 2 * n² for all n ≥ 1</span></li>
+        <li class="res"><span>c₁ = 1, c₂ = 2, g(n) = n² → f(n) = θ(n²)</span></li>
+      </ol></div></div>
+
+    <div class="card"><h3>Bubble sort analysis: another method (summation)</h3>
+<pre>for(int i=n-1; i&gt;=1; i--)     <span class="cnt">Σ from i=1 to n−1</span>
+for(int j=0; j&lt;i; j++)        <span class="cnt">Σ from j=0 to i−1</span></pre>
+      <div class="sol"><ol class="steps">
+        <li><span>Σ<sub>i=1</sub><sup>n−1</sup> Σ<sub>j=1</sub><sup>i−1</sup> 1</span></li>
+        <li><span>= Σ<sub>i=1</sub><sup>n−1</sup> i</span></li>
+        <li><span>= n(n−1)/2</span></li>
+        <li class="res"><span>so it is O(n²)</span></li>
+      </ol></div>
+      <div class="fix"><b>Slide typo:</b> the slide writes n(n−2)/2. Σ i from 1 to n−1 is n(n−1)/2. Either way O(n²).</div>
+      <h4>Worst case (all sorting algorithms)</h4>
+      <p>When initially all elements are in <b>descending order</b> and we are required to arrange them in ascending order (or vice versa). e.g. <span class="mono">5 4 3 2 1</span>. Worst case of bubble, selection and insertion sort is <b>O(n²)</b>.</p>
+      <h4>Best case</h4>
+      <p>When the given elements are <b>already sorted</b>. Best case of bubble and selection sort is <b>O(n²)</b>. Best case of insertion sort is <b>O(n)</b>.</p></div>
+  </div>
+</section>
+
+<!-- ===================== S2 SELECTION ===================== -->
+<section id="s2">
+  <div class="sh"><div><div class="kick">Assignment 1 (Lecture 7)</div><h2>Selection sort: run + analysis + Big-Oh</h2></div><button class="done-btn" data-done="s2" aria-pressed="false">Mark done</button></div>
+  <div class="tip"><b>Note:</b> the slides only list this as Assignment 1 ("Selection sort running, analysis, upper bound using definition of Big-Oh"). There is no slide solution, so this one is worked by me in exactly the same style as bubble and insertion sort.</div>
+  <div class="cards wide">
+    <div class="card"><h3>Code and idea</h3>
+<pre>for(int i=0; i&lt;n-1; i++)
+{
+  int min = i;
+  for(int j=i+1; j&lt;n; j++)
+  {
+    if(arr[j] &lt; arr[min])
+    {
+      min = j;
+    }
+  }
+  swap(arr[i], arr[min]);
+}</pre>
+      <ul>
+        <li>Find the <b>minimum</b> element in the unsorted part and <b>swap</b> it with the first element of the unsorted part.</li>
+        <li>After one iteration of the outer loop, the <b>smallest element comes at index i</b>.</li>
+      </ul></div>
+    <div class="card"><h3>Dry run: 35 18 73 40 20 (n = 5)</h3>
+      <div class="sol"><div class="tbl"><table class="arr">
+        <tr><td>35</td><td>18</td><td>73</td><td>40</td><td>20</td><td class="lbl">start</td></tr>
+        <tr><td class="ok">18</td><td class="hl">35</td><td>73</td><td>40</td><td>20</td><td class="lbl">i=0: min=18 (index 1), swap 35↔18</td></tr>
+        <tr><td class="ok">18</td><td class="ok">20</td><td>73</td><td>40</td><td class="hl">35</td><td class="lbl">i=1: min=20 (index 4), swap 35↔20</td></tr>
+        <tr><td class="ok">18</td><td class="ok">20</td><td class="ok">35</td><td>40</td><td class="hl">73</td><td class="lbl">i=2: min=35 (index 4), swap 73↔35</td></tr>
+        <tr><td class="ok">18</td><td class="ok">20</td><td class="ok">35</td><td class="ok">40</td><td class="ok">73</td><td class="lbl">i=3: min=40 (index 3), no change</td></tr>
+      </table></div>
+      <p class="small muted">i=0 compares: 18&lt;35 (min=1), 73&lt;18 no, 40&lt;18 no, 20&lt;18 no. i=1 compares: 73&lt;35 no, 40&lt;35 no, 20&lt;35 (min=4).</p></div></div>
+    <div class="card"><h3>Analysis: count every line (worst case)</h3>
+<pre>for(int i=0; i&lt;n-1; i++)          <span class="cnt">n</span>
+{
+  int min = i;                     <span class="cnt">n-1</span>
+  for(int j=i+1; j&lt;n; j++)        <span class="cnt">(n*(n+1)/2) - 1</span>
+  {
+    if(arr[j] &lt; arr[min])         <span class="cnt">n*(n-1)/2</span>
+      min = j;                     <span class="cnt">n*(n-1)/2</span>
+  }
+  swap(arr[i], arr[min]);          <span class="cnt">n-1</span>
+}</pre>
+      <div class="tbl"><table class="small"><tr><th>i</th><th>stmt (inner body)</th><th>header</th></tr>
+        <tr><td>0</td><td>n−1</td><td>n</td></tr><tr><td>1</td><td>n−2</td><td>n−1</td></tr><tr><td>…</td><td>…</td><td>…</td></tr><tr><td>n−2</td><td>1</td><td>2</td></tr></table></div>
+      <div class="sol"><ol class="steps">
+        <li><span>Outer header: i = 0 … n−2 true (n−1) + 1 false = n</span></li>
+        <li><span>Inner stmt: (n−1) + (n−2) + … + 1 = n(n−1)/2</span></li>
+        <li><span>Inner header: n + (n−1) + … + 2 = n(n+1)/2 − 1</span></li>
+        <li><span>f(n) = n + (n−1) + (n(n+1)/2 − 1) + n(n−1)/2 + n(n−1)/2 + (n−1)</span></li>
+        <li><span>f(n) = 3n − 2 + (n² + n)/2 − 1 + n² − n</span></li>
+        <li><span>f(n) = (3/2)n² + (5/2)n − 3</span></li>
+        <li class="res"><span>f(n) = O(n²)</span></li>
+      </ol></div></div>
+    <div class="card"><h3>Upper bound using definition of Big-Oh</h3>
+      <div class="sol"><ol class="steps">
+        <li><span>f(n) = O(g(n)) if there exist positive constants c and n₀ such that 0 ≤ f(n) ≤ c·g(n) for all n ≥ n₀</span></li>
+        <li><span>f(n) = 1.5n² + 2.5n − 3</span></li>
+        <li><span>1.5n² + 2.5n − 3 ≤ 1.5n² + 2.5n²</span></li>
+        <li><span>1.5n² + 2.5n − 3 ≤ 4n² for all n ≥ 1</span></li>
+        <li><span>c = 4, n₀ = 1, g(n) = n²</span></li>
+        <li class="res"><span>So f(n) = O(n²)</span></li>
+        <li class="why"><span>Lower: 1.5n² + 2.5n − 3 ≥ 1·n² for n ≥ 1 (n=1: 1 ≥ 1) → Ω(n²), so θ(n²) with c₁=1, c₂=4.</span></li>
+      </ol></div>
+      <div class="remember"><b>Best case also O(n²):</b> even if sorted, the inner loop still compares every pair. Only <span class="mono">min = j</span> becomes 0.</div></div>
+  </div>
+</section>
+
+<!-- ===================== S3 INSERTION ===================== -->
+<section id="s3">
+  <div class="sh"><div><div class="kick">Lecture 8</div><h2>Insertion sort: run + worst + best case</h2></div><button class="done-btn" data-done="s3" aria-pressed="false">Mark done</button></div>
+  <div class="cards wide">
+    <div class="card"><h3>Code and idea</h3>
+<pre>for(int i=1; i&lt;=n-1; i++)
+{
+  int temp = a[i];
+  int j = i-1;
+  while(j&gt;=0 &amp;&amp; temp &lt; a[j])
+  {
+    a[j+1] = a[j];
+    j--;
+  }
+  a[j+1] = temp;
+}</pre>
+      <ul>
+        <li>Array is virtually split into a <b>sorted</b> and an <b>unsorted</b> part.</li>
+        <li>Values from the unsorted part are picked and placed at the correct position in the sorted part.</li>
+      </ul></div>
+    <div class="card"><h3>Dry run: 35 18 73 40 20</h3>
+      <div class="sol" style="display:flex;flex-direction:column;gap:8px">
+      <div class="tbl"><table class="arr">
+        <tr><td>35</td><td>18</td><td>73</td><td>40</td><td>20</td><td class="lbl">start</td></tr>
+        <tr><td class="hl">18</td><td>35</td><td>73</td><td>40</td><td>20</td><td class="lbl">i=1</td></tr>
+        <tr><td>18</td><td>35</td><td class="hl">73</td><td>40</td><td>20</td><td class="lbl">i=2</td></tr>
+        <tr><td>18</td><td>35</td><td class="hl">40</td><td>73</td><td>20</td><td class="lbl">i=3</td></tr>
+        <tr><td>18</td><td class="hl">20</td><td>35</td><td>40</td><td>73</td><td class="lbl">i=4</td></tr>
+      </table></div>
+      <ol class="steps">
+        <li><span>i=1: Temp = 18, j = 0, A[j] = 35 (18 &lt; 35) true → shift</span></li>
+        <li><span>i=2: Temp = 73, j = 1, A[j] = 35 (73 &lt; 35) false</span></li>
+        <li><span>i=3: Temp = 40, j = 2, A[j] = 73 (40 &lt; 73) true; j = 1, A[j] = 35 (40 &lt; 35) false</span></li>
+        <li><span>i=4: Temp = 20, j = 3, A[j] = 73 (20 &lt; 73) true; j = 2, A[j] = 40 (20 &lt; 40) true; j = 1, A[j] = 35 (20 &lt; 35) true; j = 0, A[j] = 18 (20 &lt; 18) false</span></li>
+      </ol></div></div>
+    <div class="card"><h3>Worst case analysis</h3>
+<pre>for(int i=1; i&lt;=n-1; i++)           <span class="cnt">n</span>
+{
+  int temp = a[i];                   <span class="cnt">n-1</span>
+  int j = i-1;                       <span class="cnt">n-1</span>
+  while(j&gt;=0 &amp;&amp; temp &lt; a[j])        <span class="cnt">(n(n+1)/2) - 1</span>
+  {
+    a[j+1] = a[j];                   <span class="cnt">n(n-1)/2</span>
+    j--;                             <span class="cnt">n(n-1)/2</span>
+  }
+  a[j+1] = temp;                     <span class="cnt">n-1</span>
+}</pre>
+      <div class="tbl"><table class="small"><tr><th>i</th><th>stmt</th><th>header</th></tr>
+        <tr><td>1</td><td>1</td><td>2</td></tr><tr><td>2</td><td>2</td><td>3</td></tr><tr><td>3</td><td>3</td><td>4</td></tr><tr><td>4</td><td>4</td><td>5</td></tr><tr><td>n−1</td><td>n−1</td><td>n</td></tr></table></div>
+      <div class="sol"><ol class="steps">
+        <li><span>Sum of natural numbers = (1+2+3+…+n) = n*(n+1)/2</span></li>
+        <li><span>When we sum till n−1 (for stmt) = (n−1)*(n−1+1)/2 = n*(n−1)/2</span></li>
+        <li><span>Check n=5: 5*4/2 = 10 (for stmt); (5*6/2) − 1 = 14 (for header)</span></li>
+        <li><span>f(n) = n + n−1 + n−1 + (n(n+1)/2) − 1 + n(n−1)/2 + n(n−1)/2 + n−1</span></li>
+        <li><span>f(n) = 4n − 3 + (n² + n)/2 − 1 + n² − n</span></li>
+        <li><span>f(n) = (3/2)n² + (7/2)n − 4</span></li>
+        <li class="res"><span>f(n) = O(n²)</span></li>
+      </ol></div>
+      <p class="small muted">Helping slide: the while loop is the same as <span class="mono">for(j=i-1; j&gt;=0 &amp;&amp; temp&lt;a[j]; j--) { stmt; }</span></p></div>
+    <div class="card"><h3>Best case analysis (already sorted)</h3>
+<pre>for(int i=1; i&lt;=n-1; i++)           <span class="cnt">n</span>
+{
+  int temp = a[i];                   <span class="cnt">n-1</span>
+  int j = i-1;                       <span class="cnt">n-1</span>
+  while(j&gt;=0 &amp;&amp; temp &lt; a[j])        <span class="cnt">n-1</span>
+  {
+    a[j+1] = a[j];                   <span class="cnt">0</span>
+    j--;                             <span class="cnt">0</span>
+  }
+  a[j+1] = temp;                     <span class="cnt">n-1</span>
+}</pre>
+      <div class="sol"><ol class="steps">
+        <li class="why"><span>While condition is checked once per i and is false straight away, so body runs 0 times.</span></li>
+        <li><span>f(n) = n + (n−1) + (n−1) + (n−1) + 0 + 0 + (n−1)</span></li>
+        <li><span>f(n) = 5n − 4</span></li>
+        <li class="res"><span>f(n) = O(n) &nbsp;(best case of insertion sort)</span></li>
+      </ol></div>
+      <h4>Worst case using summation</h4>
+      <div class="sol"><ol class="steps">
+        <li><span>Σ<sub>i=1</sub><sup>n−1</sup> Σ<sub>j=0</sub><sup>i−1</sup> 1</span></li>
+        <li><span>= Σ<sub>i=1</sub><sup>n−1</sup> i</span></li>
+        <li><span>= n(n−1)/2</span></li>
+        <li class="res"><span>O(n²)</span></li>
+      </ol></div></div>
+  </div>
+</section>
+
+<!-- ===================== LOOP INVARIANT ===================== -->
+<section id="li">
+  <div class="sh"><div><div class="kick">Lecture 2a / 2b · Correctness of algorithms</div><h2>Loop invariant: FindMax</h2></div><button class="done-btn" data-done="li" aria-pressed="false">Mark done</button></div>
+  <div class="cards wide">
+    <div class="card"><h3>Theory (write first)</h3>
+      <ul>
+        <li><b>Correctness:</b> An algorithm should produce the correct output values for each set of input values. How can we show that the algorithm works correctly for all possible inputs of all possible sizes?</li>
+        <li>Exhaustive testing is not feasible. It is not possible to take each input, feed it to the program and show the result is correct.</li>
+        <li>Tracing the algorithm's correctness for a few specific inputs is not sufficient; you have to prove it for every input instance.</li>
+        <li><b>Rigorous proof: Mathematical Induction.</b></li>
+        <li>For correctness, you have to construct a <b>Loop Invariant</b>. It is easy to write a loop invariant if you understand what the algorithm does.</li>
+      </ul>
+      <div class="eq" style="font-family:var(--f)">A loop invariant is a property of a program loop that is true before (and after) each iteration.</div>
+      <div class="tbl"><table>
+        <tr><th>Initialization</th><td>It is true prior to the first iteration</td></tr>
+        <tr><th>Maintenance</th><td>If it is true before an iteration, it remains true before the next iteration</td></tr>
+        <tr><th>Termination</th><td>It is true when the loop terminates</td></tr>
+      </table></div></div>
+
+    <div class="card"><h3>Version 1 (2a): max = A[1], j = 2 to n</h3>
+<pre>Algorithm maximum (A[1..n])
+  max = A[1]
+  for j = 2 to length(A)
+     if ( max &lt; A[j] )
+        max = A[j]
+  return max</pre>
+      <p class="small">Show that the algorithm to find the maximum value in a finite sequence of integers is correct.</p>
+      <div class="tbl"><table class="arr">
+        <tr><td class="lbl">index</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr>
+        <tr><td class="lbl">A</td><td>5</td><td>3</td><td>1</td><td>9</td><td>8</td><td>2</td><td>4</td><td>7</td></tr>
+      </table></div>
+      <div class="sol"><div class="tbl"><table class="small">
+        <tr><th>Point</th><th>max</th><th>Statement</th></tr>
+        <tr><td>Start of loop (j=2)</td><td>5</td><td>5 is maximum of A[1..1]</td></tr>
+        <tr><td>Start of loop (j=3)</td><td>5</td><td>body executed one time; 5 is maximum of A[1..2]</td></tr>
+        <tr><td>Start of loop (j=4)</td><td>5</td><td>5 is maximum of A[1..3]</td></tr>
+        <tr><td>Start of loop (j=5)</td><td>9</td><td>9 is maximum of A[1..4]</td></tr>
+        <tr><td>Start of loop (j=8)</td><td>9</td><td>9 is maximum of A[1..7]</td></tr>
+        <tr><td>End of loop (j=9)</td><td>9</td><td>At j = length(A)+1, max contains the maximum of A[1..8]</td></tr>
+      </table></div></div>
+      <div class="eq" style="font-family:var(--f)">Loop Invariant: At the beginning of each iteration j of the for loop, max contains the maximum of A[1..j−1]</div>
+      <h4>Proof</h4>
+      <div class="sol"><ol class="steps">
+        <li><span><b>Initialization</b> (true for base condition), to prove: Clearly true for j = 2. Trivial: max contains the first element, which is the maximum of A[1..1].</span></li>
+        <li><span><b>Maintenance:</b> At the start of loop j = k we have: max contains the element which is maximum of A[1..k−1].</span></li>
+        <li><span>The body compares max with A[k]; if max &lt; A[k] then max = A[k].</span></li>
+        <li><span>At the end of loop j = k: max contains the element which is maximum of A[1..k]. (This is the start of loop j = k+1, so the invariant holds.)</span></li>
+        <li><span>We proved that the invariant holds at the beginning of iteration j for each j used by maximum.</span></li>
+        <li class="res"><span><b>Termination:</b> Upon termination, j = length(A)+1. The invariant holds, and so max contains the maximum of A[1..n]. ∎</span></li>
+      </ol></div></div>
+
+    <div class="card"><h3>Version 2 (2b): max = A[n], j = n−1 downto 1</h3>
+<pre>Algorithm maximum (A[1..n])
+  max = A[n]
+  for j = length(A)-1 downto 1
+     if ( max &lt; A[j] )
+        max = A[j]
+  return max</pre>
+      <div class="tbl"><table class="arr">
+        <tr><td class="lbl">index</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr>
+        <tr><td class="lbl">A</td><td>5</td><td>3</td><td>1</td><td>9</td><td>8</td><td>2</td><td>10</td><td>7</td></tr>
+      </table></div>
+      <div class="sol"><div class="tbl"><table class="small">
+        <tr><th>Point</th><th>max</th><th>Statement</th></tr>
+        <tr><td>Start of loop (j=7)</td><td>7</td><td>max has been updated before by max = A[n]. At that point 7 is maximum of subarray A[8..8] = A[(7+1)..8]</td></tr>
+        <tr><td>Start of loop (j=6)</td><td>10</td><td>10 is maximum of subarray A[7..8] = A[(6+1)..8]</td></tr>
+        <tr><td>Start of loop (j=5)</td><td>10</td><td>max has been updated before when j=6 … 10 is maximum of subarray A[6..8] = A[(5+1)..8]</td></tr>
+        <tr><td>End of loop (j=0)</td><td>10</td><td>10 is maximum of subarray A[1..8]</td></tr>
+      </table></div></div>
+      <div class="eq" style="font-family:var(--f)">Loop Invariant: At the beginning of each iteration j of the for loop, max contains the maximum of A[(j+1)..n]</div>
+      <h4>Proof</h4>
+      <div class="sol"><ol class="steps">
+        <li><span><b>Initialization</b> (true for base condition), to prove: Clearly true for j = 7 (j = n−1). max contains the last element, which is the maximum of A[8..8].</span></li>
+        <li><span><b>Maintenance:</b> At the start of loop j, suppose (we know): max contains the element which is maximum of A[j+1..n].</span></li>
+        <li><span>The body compares max with A[j]; if max &lt; A[j] then max = A[j].</span></li>
+        <li><span>At the start of next loop (j−1): max contains the element which is maximum of A[j..n].</span></li>
+        <li><span>Loop Invariant: Proved. We proved that the invariant holds at the beginning of iteration j for each j used by maximum.</span></li>
+        <li class="res"><span><b>Termination:</b> Upon termination, j = 0. The invariant holds, and so max contains the maximum of A[j+1..n] = A[1..n]. ∎</span></li>
+      </ol></div></div>
+  </div>
+</section>
+
+<!-- ===================== R1 RECURSION ===================== -->
+<section id="r1">
+  <div class="sh"><div><div class="kick">Lecture 9</div><h2>Recursion and call stack</h2></div><button class="done-btn" data-done="r1" aria-pressed="false">Mark done</button></div>
+  <div class="cards">
+    <div class="card"><h3>Recursion: definitions</h3>
+      <ul>
+        <li>It is a method of solving a problem. The problem can be divided into small instances of itself.</li>
+        <li>A problem which can be solved by iteration can also be done using recursion.</li>
+        <li>It is easy to understand.</li>
+        <li>It is useful when the equivalent iterative solution is too complex.</li>
+        <li>It takes large memory as compared to an iterative solution.</li>
+        <li>Overhead of calls (Call Stack).</li>
+      </ul>
+      <h4>Recursive method: a function calls itself. Two parts:</h4>
+      <ul>
+        <li><b>Base case:</b> It is a condition at which recursion terminates. It is a simple solution (equation, return etc).</li>
+        <li><b>Recursive case:</b> It is the calling of the function itself.</li>
+      </ul></div>
+    <div class="card"><h3>Call stack (definition)</h3>
+      <p>The main reason for having a call stack is to <b>keep track of the point to which each active subroutine (function call) should return control when it finishes executing</b>. An active subroutine is one that has been called, but is yet to complete execution, after which control should be handed back to the point of call.</p>
+      <div class="remember"><b>How to draw:</b> main at the bottom. Push each call on top until the base case. Then pop from the top, writing what each returns.</div></div>
+  </div>
+  <div class="cards wide">
+    <div class="card"><h3>1. Display character n times</h3>
+<pre>void printcharacter(char ch, int n)
+{
+  if(n==0)
+     return;
+  printcharacter(ch, n-1);
+  cout &lt;&lt; ch;
+}</pre>
+      <div class="sol stackrow">
+        <div class="stack"><span class="cap">Call stack (ch='z', n=4)</span>
+          <div class="frame base">print(ch, 0) <em>return</em></div>
+          <div class="frame">print(ch, 1) <em>z</em></div>
+          <div class="frame">print(ch, 2) <em>z</em></div>
+          <div class="frame">print(ch, 3) <em>z</em></div>
+          <div class="frame">print(ch, 4) <em>z</em></div>
+          <div class="frame main">main</div>
+        </div>
+        <p class="small" style="flex:1;min-width:200px">Calls go 4 → 3 → 2 → 1 → 0. n==0 returns. Then each frame prints <b>z</b> while popping. Output: <span class="mono ans">zzzz</span></p>
+      </div></div>
+    <div class="card"><h3>2. Factorial</h3>
+<pre>int factorial(int n)
+{
+  if (n == 0)
+     return 1;
+  else
+  {
+     int temp = factorial(n-1);
+     return n*temp;
+  }
+}</pre>
+      <div class="sol stackrow">
+        <div class="stack"><span class="cap">Call stack</span>
+          <div class="frame base">Factorial(0) <em>return 1</em></div>
+          <div class="frame">Factorial(1) <em>temp=1, return 1*1 = 1</em></div>
+          <div class="frame">Factorial(2) <em>temp=1, return 2*1 = 2</em></div>
+          <div class="frame">Factorial(3) <em>temp=2, return 3*2 = 6</em></div>
+          <div class="frame">Factorial(4) <em>temp=6, return 4*6 = 24</em></div>
+          <div class="frame main">main <em>24</em></div>
+        </div>
+      </div></div>
+    <div class="card"><h3>3. Power function</h3>
+<pre>int power(int b, int n)   // n is exponent
+{
+  if (n == 0)
+     return 1;
+  else
+  {
+     int temp = power(b, n-1);
+     return b*temp;
+  }
+}</pre>
+      <div class="sol stackrow">
+        <div class="stack"><span class="cap">Call stack</span>
+          <div class="frame base">power(2, 0) <em>return 1</em></div>
+          <div class="frame">power(2, 1) <em>temp=1, return 2*1 = 2</em></div>
+          <div class="frame">power(2, 2) <em>temp=2, return 2*2 = 4</em></div>
+          <div class="frame">power(2, 3) <em>temp=4, return 4*2 = 8</em></div>
+          <div class="frame">power(2, 4) <em>temp=8, return 8*2 = 16</em></div>
+          <div class="frame main">main <em>16</em></div>
+        </div>
+      </div></div>
+    <div class="card"><h3>4. Display content of array</h3>
+<pre>void displayArray(int *a, int start, int end)
+{
+  if( start == end )
+     cout &lt;&lt; a[start] &lt;&lt; " ";
+  else
+  {
+     displayArray(a, start, end-1);
+     cout &lt;&lt; a[end] &lt;&lt; " ";
+  }
+}</pre>
+      <div class="tbl"><table class="arr"><tr><td class="lbl">index</td><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><td class="lbl">a</td><td>16</td><td>8</td><td>-3</td><td>10</td></tr></table></div>
+      <div class="sol stackrow">
+        <div class="stack"><span class="cap">Call stack</span>
+          <div class="frame base">Dis(a, 0, 0) <em>prints 16</em></div>
+          <div class="frame">Dis(a, 0, 1) <em>prints 8</em></div>
+          <div class="frame">Dis(a, 0, 2) <em>prints -3</em></div>
+          <div class="frame">Dis(a, 0, 3) <em>prints 10</em></div>
+          <div class="frame main">main()</div>
+        </div>
+        <p class="small" style="flex:1;min-width:200px">Output: <span class="mono ans">16 8 -3 10</span></p>
+      </div></div>
+  </div>
+</section>
+
+<!-- ===================== R2 BUILD ===================== -->
+<section id="r2">
+  <div class="sh"><div><div class="kick">Lectures 10, 11</div><h2>How to build a recurrence relation from code</h2></div><button class="done-btn" data-done="r2" aria-pressed="false">Mark done</button></div>
+  <div class="remember"><b>Recurrence relation:</b> It is an equation for a recursive method. The running time of an algorithm is represented by solving the recurrence relation. <b>Method:</b> write T(n) next to the function, count 1 for each simple line, write T(smaller) next to each recursive call, then add.</div>
+  <div class="cards">
+    <div class="card"><h3>Code A → T(n) = T(n−1) + 1</h3>
+<pre>void Test(int n)            <span class="cnt">T(n)</span>
+{
+  if(n&gt;0)                   <span class="cnt">1</span>
+  {
+     cout &lt;&lt; n &lt;&lt; endl;     <span class="cnt">1</span>
+     Test(n-1);             <span class="cnt">T(n-1)</span>
+  }
+}</pre>
+      <p class="small muted">Recursive method for printing counting in reverse. Tracing tree: Test(4) → Test(3) → Test(2) → Test(1) → Test(0); prints 4 3 2 1.</p>
+      <div class="sol"><div class="eq">T(n) = T(n−1) + 1 &nbsp; (eq 1)<br>T(0) = 1 &nbsp; for base case</div></div></div>
+    <div class="card"><h3>Code B → T(n) = T(n−1) + n</h3>
+<pre>void Test(int n)                 <span class="cnt">T(n)</span>
+{
+  if(n&gt;0)                        <span class="cnt">1</span>
+  {
+    for(i=0; i&lt;n; i++)           <span class="cnt">n+1</span>
+    {
+       cout &lt;&lt; n &lt;&lt; endl;        <span class="cnt">n</span>
+    }
+    Test(n-1);                   <span class="cnt">T(n-1)</span>
+  }
+}</pre>
+      <div class="sol"><ol class="steps">
+        <li><span>T(n) = T(n−1) + 1 + n+1 + n = T(n−1) + 2n + 2</span></li>
+        <li><span>T(0) = 1</span></li>
+        <li><span>By simplification it becomes:</span></li>
+        <li class="res"><span>T(n) = T(n−1) + n when n&gt;0 ; T(0) = 1 when n=0</span></li>
+      </ol></div></div>
+    <div class="card"><h3>Code C → T(n) = 2T(n−1) + 1</h3>
+<pre>void Test(int n)        <span class="cnt">T(n)</span>
+{
+  if(n&gt;0)               <span class="cnt">1</span>
+  {
+    cout &lt;&lt; n;          <span class="cnt">1</span>
+    Test(n-1);          <span class="cnt">T(n-1)</span>
+    Test(n-1);          <span class="cnt">T(n-1)</span>
+  }
+}</pre>
+      <div class="sol"><div class="eq">T(n) = 2T(n−1) + 1 when n&gt;0<br>T(0) = 1 when n=0</div></div></div>
+    <div class="card"><h3>Code D → T(n) = T(n/2) + 1</h3>
+<pre>void Test(int n)        <span class="cnt">T(n)</span>
+{
+  if(n&gt;1)               <span class="cnt">1</span>
+  {
+    cout &lt;&lt; n;          <span class="cnt">1</span>
+    Test(n/2);          <span class="cnt">T(n/2)</span>
+  }
+}</pre>
+      <div class="sol"><div class="eq">T(n) = T(n/2) + 1 when n&gt;1<br>T(1) = 1 when n=1</div></div></div>
+    <div class="card"><h3>3 ways to solve a recurrence</h3>
+      <ol>
+        <li><b>Substitution method</b> (back substitution). It tells how many times a recursive function is called (number of function calls).</li>
+        <li><b>Tree method</b></li>
+        <li><b>Master theorem</b></li>
+      </ol></div>
+  </div>
+</section>
+
+<!-- ===================== R3 SUBSTITUTION ===================== -->
+<section id="r3">
+  <div class="sh"><div><div class="kick">Lectures 10, 11</div><h2>Substitution method: 5 solved examples</h2></div><button class="done-btn" data-done="r3" aria-pressed="false">Mark done</button></div>
+  <div class="tip"><b>Pattern every time:</b> (1) write eq 1 and base case → (2) find T(n−1) or T(n/2) from eq 1 → (3) substitute 2–3 times → (4) write the k-th general form → (5) assume n−k = 0 (or n/2ᵏ = 1) → (6) put back and simplify → (7) write O().</div>
+  <div class="cards wide">
+    <div class="card"><h3>Example 1: T(n) = T(n−1) + 1</h3>
+      <p class="small muted">Side work: T(n−1) = T((n−1)−1) + 1 = T(n−2) + 1 ; T(n−2) = T(n−2−1) + 1 = T(n−3) + 1</p>
+      <div class="sol"><ol class="steps">
+        <li><span>T(n) = T(n−1) + 1 &nbsp;&nbsp;eq 1</span></li>
+        <li><span>T(0) = 1 &nbsp;&nbsp;for base case</span></li>
+        <li class="why"><span>Substituting T(n−1) in eq 1</span></li>
+        <li><span>T(n) = T(n−2) + 1 + 1</span></li>
+        <li><span>T(n) = T(n−2) + 2</span></li>
+        <li class="why"><span>Substituting T(n−2)</span></li>
+        <li><span>T(n) = T(n−3) + 1 + 2</span></li>
+        <li><span>T(n) = T(n−3) + 3</span></li>
+        <li class="why"><span>Continue it for k times</span></li>
+        <li><span>T(n) = T(n−k) + k</span></li>
+        <li class="why"><span>(How long will we do this? Ans: when we get a smaller value.) Assume n−k = 0 so n = k, put it in the above equation</span></li>
+        <li><span>T(n) = T(n−n) + n</span></li>
+        <li><span>T(n) = T(0) + n</span></li>
+        <li class="res"><span>T(n) = 1 + n, that is simply O(n)</span></li>
+      </ol></div></div>
+
+    <div class="card"><h3>Example 2: T(n) = T(n−1) + n</h3>
+      <p class="small muted">Side work: T(n−1) = T(n−1−1) + n−1 = T(n−2) + (n−1) ; T(n−2) = T(n−2−1) + n−2</p>
+      <div class="sol"><ol class="steps">
+        <li><span>T(n) = T(n−1) + n &nbsp;&nbsp;eq 1</span></li>
+        <li><span>T(0) = 1</span></li>
+        <li class="why"><span>Substituting T(n−1) in eq 1</span></li>
+        <li><span>T(n) = [T(n−2) + (n−1)] + n</span></li>
+        <li class="why"><span>Substituting T(n−2)</span></li>
+        <li><span>T(n) = [T(n−3) + (n−2)] + (n−1) + n</span></li>
+        <li class="why"><span>Continue for k times</span></li>
+        <li><span>T(n) = T(n−k) + (n−(k−1)) + … + (n−1) + n</span></li>
+        <li class="why"><span>Assume n−k = 0 so n = k, then it becomes</span></li>
+        <li><span>T(n) = T(n−n) + (n−(n−1)) + … + (n−1) + n</span></li>
+        <li><span>T(n) = T(0) + 1 + 2 + 3 + … + (n−1) + n &nbsp;(sum of natural numbers = n(n+1)/2)</span></li>
+        <li><span>T(n) = 1 + n(n+1)/2</span></li>
+        <li class="res"><span>T(n) = 1 + (n² + n)/2, so it is O(n²)</span></li>
+      </ol></div></div>
+
+    <div class="card"><h3>Example 3: T(n) = 2T(n−1) + 1</h3>
+      <p class="small muted">Side work: T(n−1) = 2T(n−1−1) + 1 = 2T(n−2) + 1 ; T(n−2) = 2T(n−2−1) + 1 = 2T(n−3) + 1</p>
+      <div class="sol"><ol class="steps">
+        <li><span>T(n) = 2T(n−1) + 1 when n&gt;0 &nbsp;&nbsp;eq 1</span></li>
+        <li><span>T(0) = 1 when n = 0 (for base case)</span></li>
+        <li class="why"><span>Substituting T(n−1) in eq 1</span></li>
+        <li><span>T(n) = 2[2T(n−2) + 1] + 1</span></li>
+        <li><span>T(n) = 2²T(n−2) + 2 + 1 &nbsp;&nbsp;eq 2</span></li>
+        <li class="why"><span>Substituting T(n−2) in eq 2</span></li>
+        <li><span>T(n) = 2²[2T(n−3) + 1] + 2 + 1</span></li>
+        <li><span>T(n) = 2³T(n−3) + 2² + 2 + 1 &nbsp;&nbsp;eq 3</span></li>
+        <li class="why"><span>Continues for k times it will become</span></li>
+        <li><span>T(n) = 2ᵏT(n−k) + 2ᵏ⁻¹ + … + 2² + 2 + 1</span></li>
+        <li class="why"><span>Assume n−k = 0 ∴ n = k</span></li>
+        <li><span>T(n) = 2ⁿT(n−n) + 2ⁿ⁻¹ + 2ⁿ⁻² + … + 2² + 2 + 1</span></li>
+        <li><span>T(n) = 2ⁿT(0) + 2ⁿ⁻¹ + 2ⁿ⁻² + … + 2² + 2¹ + 2⁰</span></li>
+        <li class="why"><span>GP: a(rᵏ⁺¹ − 1)/(r − 1) with a = 1, r = 2, k = n−1 → 1(2ⁿ⁻¹⁺¹ − 1)/(2−1) = 2ⁿ − 1</span></li>
+        <li><span>T(n) = 2ⁿ × 1 + 2ⁿ − 1</span></li>
+        <li><span>T(n) = 2ⁿ + 2ⁿ − 1 = (2 × 2ⁿ − 1)</span></li>
+        <li class="res"><span>It becomes T(n) = 2ⁿ⁺¹ − 1, so it is O(2ⁿ)</span></li>
+      </ol></div></div>
+
+    <div class="card"><h3>Example 4: T(n) = T(n/2) + 1</h3>
+      <p class="small muted">Side work: T(n/2) = T(n/2/2) + 1 = T(n/2²) + 1. Log step: n = 2ᵏ → log n = log 2ᵏ → log n = k log 2 → k = log n</p>
+      <div class="sol"><ol class="steps">
+        <li><span>T(n) = T(n/2) + 1 when n&gt;1 &nbsp;&nbsp;eq 1</span></li>
+        <li><span>T(1) = 1 when n = 1 (for base case)</span></li>
+        <li class="why"><span>Substituting T(n/2) in eq 1</span></li>
+        <li><span>T(n) = [T(n/2²) + 1] + 1</span></li>
+        <li><span>T(n) = T(n/2²) + 2 &nbsp;&nbsp;eq 2</span></li>
+        <li class="why"><span>Substituting T(n/2²) in eq 2</span></li>
+        <li><span>T(n) = T(n/2³) + 3 &nbsp;&nbsp;eq 3</span></li>
+        <li><span>T(n) = T(n/2ᵏ) + k &nbsp;&nbsp;eq 4</span></li>
+        <li class="why"><span>Assume n/2ᵏ = 1 → n = 2ᵏ → k = log n</span></li>
+        <li><span>T(n) = T(1) + log n</span></li>
+        <li class="res"><span>T(n) = 1 + log n, so it is O(log n)</span></li>
+      </ol></div></div>
+
+    <div class="card"><h3>Example 5: T(n) = T(n/2) + n</h3>
+      <div class="sol"><ol class="steps">
+        <li><span>T(n) = T(n/2) + n &nbsp;&nbsp;eq 1</span></li>
+        <li><span>T(1) = 1</span></li>
+        <li><span>T(n) = [T(n/2²) + n/2] + n</span></li>
+        <li><span>T(n) = T(n/2²) + n/2 + n &nbsp;&nbsp;eq 2</span></li>
+        <li><span>T(n) = [T(n/2³) + n/2²] + n/2 + n</span></li>
+        <li><span>T(n) = T(n/2³) + n/2² + n/2 + n &nbsp;&nbsp;eq 3</span></li>
+        <li><span>T(n) = T(n/2ᵏ) + n/2ᵏ⁻¹ + n/2ᵏ⁻² + … + n/2² + n/2 + n &nbsp;&nbsp;eq 4</span></li>
+        <li class="why"><span>Assume n/2ᵏ = 1 → n = 2ᵏ → k = log n</span></li>
+        <li><span>T(n) = T(1) + n/2ᵏ⁻¹ + n/2ᵏ⁻² + … + n/2² + n/2 + n</span></li>
+        <li><span>T(n) = T(1) + n[1/2ᵏ⁻¹ + 1/2ᵏ⁻² + … + 1/2² + 1/2 + 1]</span></li>
+        <li class="why"><span>Bracket = 1 + 1/2 + 1/2² + … ≈ 2 (geometric series, see helping box)</span></li>
+        <li><span>T(n) = 1 + n[1 + 1]</span></li>
+        <li class="res"><span>T(n) = 1 + 2n, so it is O(n)</span></li>
+      </ol></div></div>
+
+    <div class="card"><h3>Helping slides: geometric series</h3>
+      <div class="eq">ar⁰ + ar¹ + ar² + ar³ + … + arᵏ = a(rᵏ⁺¹ − 1)/(r − 1)</div>
+      <p><b>2⁰ + 2¹ + 2² + … + 2ⁿ⁻¹ = ?</b> a = 1, r = 2, k = n−1 → 1(2ⁿ⁻¹⁺¹ − 1)/(2−1) = <span class="ans">2ⁿ − 1</span></p>
+      <p><b>1 + 1/2 + 1/2² + 1/2³ + … + 1/2ᵏ⁻¹</b> is a geometric series with first term a = 1, common ratio r = 1/2, number of terms k.</p>
+      <div class="sol"><ol class="steps">
+        <li><span>S = a(1 − rᵏ)/(1 − r)</span></li>
+        <li><span>S = 1(1 − (1/2)ᵏ)/(1 − 1/2)</span></li>
+        <li><span>S = (1 − (1/2)ᵏ)/(1/2)</span></li>
+        <li><span>S = 2(1 − 1/2ᵏ)</span></li>
+        <li><span>S = 2 − 2/2ᵏ</span></li>
+        <li><span>Since k = log₂n → 2ᵏ = n</span></li>
+        <li><span>S = 2 − 2/n</span></li>
+        <li class="res"><span>Final answer: 2 − 2/n. For large n: θ(1) (≈ 2)</span></li>
+      </ol></div></div>
+  </div>
+</section>
+
+<!-- ===================== R4 TREE ===================== -->
+<section id="r4">
+  <div class="sh"><div><div class="kick">Lecture 13/14</div><h2>Tree method: 3 solved examples</h2></div><button class="done-btn" data-done="r4" aria-pressed="false">Mark done</button></div>
+  <div class="tip"><b>Pattern every time:</b> (1) draw tree: root = the extra work, children = sub-problems → (2) write cost of each level on the right → (3) "This will continue until it becomes 1, so it will go for k times" → (4) Assume n/bᵏ = 1 → k = log<sub>b</sub>n → (5) Total cost of a tree = cost of internal nodes + cost of leaf nodes → (6) O().</div>
+  <div class="cards wide">
+    <div class="card"><h3>Example 1: T(n) = 2T(n/2) + n, T(1) = 1</h3>
+      <svg viewBox="0 0 560 230" width="100%" role="img" aria-label="Recursion tree for 2T(n/2)+n">
+        <g stroke="var(--muted)" stroke-width="1.5" fill="none">
+          <path d="M150 28 L90 62 M150 28 L210 62"/>
+          <path d="M90 78 L60 112 M90 78 L120 112 M210 78 L180 112 M210 78 L240 112"/>
+          <path d="M60 128 L45 160 M60 128 L75 160 M120 128 L105 160 M120 128 L135 160 M180 128 L165 160 M180 128 L195 160 M240 128 L225 160 M240 128 L255 160"/>
+          <path d="M290 20 H400 M290 72 H400 M290 122 H400 M290 170 H400 M290 210 H400" stroke-dasharray="3 4"/>
+        </g>
+        <g font-size="14" fill="var(--ink)" text-anchor="middle" font-family="JetBrains Mono,monospace">
+          <text x="150" y="22">n</text>
+          <text x="90" y="74">n/2</text><text x="210" y="74">n/2</text>
+          <text x="60" y="124" font-size="12">n/2²</text><text x="120" y="124" font-size="12">n/2²</text><text x="180" y="124" font-size="12">n/2²</text><text x="240" y="124" font-size="12">n/2²</text>
+          <text x="150" y="176" font-size="12">n/2³ … (16 nodes)</text>
+          <text x="150" y="214" font-size="12">T(1) T(1) T(1) … T(1)</text>
+        </g>
+        <g font-size="14" fill="var(--blue)" font-family="JetBrains Mono,monospace">
+          <text x="408" y="25">n</text><text x="408" y="77">2·n/2 = n</text><text x="408" y="127">2²·n/2² = n</text><text x="408" y="175">2³·n/2³ = n</text><text x="408" y="215">? → n</text>
+        </g>
+      </svg>
+      <div class="sol"><ol class="steps">
+        <li><span>Level costs: n, 2(n/2), 2²(n/2²), 2³(n/2³) … each = n</span></li>
+        <li class="why"><span>This will continue until it becomes 1, so it will go for k times</span></li>
+        <li><span>Assume n/2ᵏ = 1</span></li>
+        <li><span>n = 2ᵏ</span></li>
+        <li><span>k = log n</span></li>
+        <li><span>Cost = k n</span></li>
+        <li><span>= log n × n</span></li>
+        <li class="res"><span>= n log n → O(n log n)</span></li>
+      </ol></div></div>
+
+    <div class="card"><h3>Example 2: T(n) = 2T(n/2) + n², T(1) = 1</h3>
+      <svg viewBox="0 0 560 210" width="100%" role="img" aria-label="Recursion tree for 2T(n/2)+n squared">
+        <g stroke="var(--muted)" stroke-width="1.5" fill="none">
+          <path d="M150 28 L90 62 M150 28 L210 62"/>
+          <path d="M90 78 L60 112 M90 78 L120 112 M210 78 L180 112 M210 78 L240 112"/>
+          <path d="M290 20 H390 M290 72 H390 M290 122 H390 M290 165 H390 M290 198 H390" stroke-dasharray="3 4"/>
+        </g>
+        <g font-size="14" fill="var(--ink)" text-anchor="middle" font-family="JetBrains Mono,monospace">
+          <text x="150" y="22">n²</text>
+          <text x="90" y="74">(n/2)²</text><text x="210" y="74">(n/2)²</text>
+          <text x="60" y="124" font-size="12">(n/4)²</text><text x="120" y="124" font-size="12">(n/4)²</text><text x="180" y="124" font-size="12">(n/4)²</text><text x="240" y="124" font-size="12">(n/4)²</text>
+          <text x="150" y="168" font-size="12">(n/8)² … (8 nodes)</text>
+          <text x="150" y="202" font-size="12">T(1) T(1) … T(1)</text>
+        </g>
+        <g font-size="14" fill="var(--blue)" font-family="JetBrains Mono,monospace">
+          <text x="398" y="25">n²</text><text x="398" y="77">2(n/2)²</text><text x="398" y="127">2²(n/4)²</text><text x="398" y="170">2³(n/8)²</text><text x="398" y="203">?</text>
+        </g>
+      </svg>
+      <div class="sol"><ol class="steps">
+        <li><span>Assume n/2ᵏ = 1 → n = 2ᵏ → k = log₂n</span></li>
+        <li><span>Total cost of a tree = cost of internal nodes + cost of leaf nodes &nbsp;—(1)</span></li>
+        <li><span>Number of nodes at each level = 2ⁱ</span></li>
+        <li><span>Cost of each node at a level = (n/2ⁱ)²</span></li>
+        <li><span>Cost of all nodes at a level = 2ⁱ × (n/2ⁱ)² = (2/4)ⁱ n²</span></li>
+        <li><span>Number of nodes at bottom = 2ᵏ = 2^(log₂n) = n</span></li>
+        <li><span>Cost of each node at bottom = 1</span></li>
+        <li><span><b>Total cost at bottom = 1 × n = n</b></span></li>
+        <li><span>Cost of internal nodes = (2/4)⁰n² + (2/4)¹n² + (2/4)²n² + … + (2/4)ⁱn²</span></li>
+        <li class="why"><span>where i = k − 1 = log₂n − 1</span></li>
+        <li><span>= n² + (1/2)n² + (1/2)²n² + … + (1/2)ⁱ n²</span></li>
+        <li><span>= n²[1 + 1/2 + (1/2)² + … + (1/2)ⁱ]</span></li>
+        <li><span>= Σ<sub>i=0</sub><sup>log₂n−1</sup> (1/2)ⁱ n² ≤ Σ<sub>i=0</sub><sup>∞</sup> (1/2)ⁱ n² = (1/(1 − 1/2)) n² = 2n²</span></li>
+        <li><span><b>Cost of internal nodes = 2n²</b>. Put in eq (1):</span></li>
+        <li class="res"><span>Total cost of a tree = 2n² + n → O(n²)</span></li>
+      </ol></div>
+      <div class="fix"><b>Slide note:</b> the drawing writes level 3 as 2³(n/8)³. It should be 2³(n/8)² (every node is squared).</div></div>
+
+    <div class="card span" id="tree3" style="border-color:var(--amber);border-width:2px"><h3>Example 3 (on the whiteboard): T(n) = 3T(n/4) + n², T(1) = 1 <span class="pill a">Most likely</span></h3>
+      <svg viewBox="0 0 900 230" width="100%" role="img" aria-label="Recursion tree for 3T(n/4)+n squared">
+        <g stroke="var(--muted)" stroke-width="1.5" fill="none">
+          <path d="M330 28 L170 66 M330 28 L330 66 M330 28 L490 66"/>
+          <path d="M170 82 L70 118 M170 82 L135 118 M170 82 L200 118 M330 82 L265 118 M330 82 L330 118 M330 82 L395 118 M490 82 L460 118 M490 82 L525 118 M490 82 L590 118"/>
+          <path d="M70 136 V176 M330 136 V176 M590 136 V176" stroke-dasharray="2 4"/>
+          <path d="M640 20 H700 M640 76 H700 M640 128 H700 M640 196 H700" stroke-dasharray="3 4"/>
+        </g>
+        <g font-size="12" fill="var(--ink)" text-anchor="middle" font-family="JetBrains Mono,monospace">
+          <text x="330" y="22" font-size="14">n²</text>
+          <text x="170" y="78" font-size="14">(n/4)²</text><text x="330" y="78" font-size="14">(n/4)²</text><text x="490" y="78" font-size="14">(n/4)²</text>
+          <text x="70" y="132">(n/16)²</text><text x="135" y="132">(n/16)²</text><text x="200" y="132">(n/16)²</text>
+          <text x="265" y="132">(n/16)²</text><text x="330" y="132">(n/16)²</text><text x="395" y="132">(n/16)²</text>
+          <text x="460" y="132">(n/16)²</text><text x="525" y="132">(n/16)²</text><text x="590" y="132">(n/16)²</text>
+          <text x="330" y="200" font-size="13">T(1) T(1) - - - - - - T(1)</text>
+        </g>
+        <g font-size="15" fill="var(--blue)" font-family="JetBrains Mono,monospace" font-weight="700">
+          <text x="710" y="25">n²</text><text x="710" y="81">3(n/4)²</text><text x="710" y="133">9(n/16)²</text><text x="710" y="201">?</text>
+        </g>
+      </svg>
+      <div class="cards" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))">
+        <div class="sol"><ol class="steps">
+          <li><span>Assume n/4ᵏ = 1</span></li>
+          <li><span>n = 4ᵏ</span></li>
+          <li><span><b>k = log₄n</b></span></li>
+          <li><span>Total cost of a tree = cost of internal nodes + cost of leaf nodes &nbsp;—(1)</span></li>
+          <li><span>Number of nodes at each level = 3ⁱ, where i is level</span></li>
+          <li><span>Cost of each node at a level = (n/4ⁱ)²</span></li>
+          <li><span>Cost of all nodes at a level = 3ⁱ × (n/4ⁱ)² = (3/16)ⁱ n²</span></li>
+          <li><span>Nodes at bottom = 3ᵏ = 3^(log₄n) = n^(log₄3)</span></li>
+          <li><span>Cost of each node at bottom = 1</span></li>
+          <li><span><b>Cost of leaf nodes = 1 × n^(log₄3) = n^(log₄3)</b></span></li>
+        </ol></div>
+        <div class="sol"><ol class="steps" style="counter-reset:s 10">
+          <li><span>Cost of internal nodes = (3/16)⁰n² + (3/16)¹n² + (3/16)²n² + … + (3/16)ⁱn²</span></li>
+          <li class="why"><span>where i = k − 1 = log₄n − 1</span></li>
+          <li><span>= n²[1 + 3/16 + (3/16)² + … + (3/16)ⁱ]</span></li>
+          <li><span>= Σ<sub>i=0</sub><sup>log₄n−1</sup> (3/16)ⁱ n²</span></li>
+          <li><span>≤ Σ<sub>i=0</sub><sup>∞</sup> (3/16)ⁱ n² = (1/(1 − 3/16)) n² = (1/(13/16)) n²</span></li>
+          <li><span><b>Cost of internal nodes = (16/13) n²</b></span></li>
+          <li class="why"><span>Put in eq (1)</span></li>
+          <li><span>Cost of tree = (16/13)n² + n^(log₄3)</span></li>
+          <li class="res"><span>→ O(n²) &nbsp;(log₄3 ≈ 0.79 &lt; 2, so n² dominates)</span></li>
+        </ol></div>
+      </div>
+      <div class="remember"><b>Why 3/16:</b> 3ⁱ × n²/(4ⁱ)² = 3ⁱ × n²/16ⁱ = (3/16)ⁱ n². <b>Why 3^(log₄n) = n^(log₄3):</b> a^(log b) = b^(log a), same base 4.</div></div>
+  </div>
+</section>
+
+<!-- ===================== LIKELY ===================== -->
+<section id="likely">
+  <div class="sh"><div><div class="kick">Practice</div><h2>Likely exam questions</h2></div><button class="done-btn" data-done="likely" aria-pressed="false">Mark done</button></div>
+  <p class="muted">Try each one on paper first, then open it. Every answer points back to the steps above.</p>
+  <div class="qlist">
+    <details><summary>Q1. Solve T(n) = 3T(n/4) + n², T(1) = 1 using the tree method.</summary><div class="body"><p>Follow <a href="#tree3">Tree Example 3</a>: k = log₄n, level cost (3/16)ⁱn², leaves n^(log₄3), internal ≤ (16/13)n². <span class="ans">Total = (16/13)n² + n^(log₄3) → O(n²)</span></p></div></details>
+    <details><summary>Q2. Solve T(n) = 3T(n/4) + n² using substitution (in case they ask).</summary><div class="body">
+      <ol class="steps">
+        <li><span>T(n) = 3T(n/4) + n² &nbsp;eq 1</span></li>
+        <li><span>T(n/4) = 3T(n/4²) + (n/4)²</span></li>
+        <li><span>T(n) = 3[3T(n/4²) + n²/16] + n² = 3²T(n/4²) + (3/16)n² + n²</span></li>
+        <li><span>T(n) = 3³T(n/4³) + (3/16)²n² + (3/16)n² + n²</span></li>
+        <li><span>T(n) = 3ᵏT(n/4ᵏ) + n²[1 + 3/16 + … + (3/16)ᵏ⁻¹]</span></li>
+        <li><span>Assume n/4ᵏ = 1 → k = log₄n → 3ᵏ = n^(log₄3)</span></li>
+        <li><span>T(n) = n^(log₄3)·T(1) + n² · (≤ 16/13)</span></li>
+        <li class="res"><span>T(n) ≤ n^(log₄3) + (16/13)n² → O(n²)</span></li>
+      </ol></div></details>
+    <details><summary>Q3. Write the recurrence for a function that does cout and calls Test(n−1) twice. Solve it.</summary><div class="body"><p>T(n) = 2T(n−1) + 1, T(0) = 1. Substitution → T(n) = 2ⁿ⁺¹ − 1 → <span class="ans">O(2ⁿ)</span>. See <a href="#r3">Example 3</a>.</p></div></details>
+    <details><summary>Q4. Draw the call stack of factorial(4) / power(2,4).</summary><div class="body"><p>See <a href="#r1">call stacks</a>. factorial(4) returns 24; power(2,4) returns 16. Draw main at the bottom, base case at the top, write temp and return value in each frame.</p></div></details>
+    <details><summary>Q5. Find upper, lower and tight bound of f(n) = 3n + 2 (similar to 2n+3).</summary><div class="body">
+      <ol class="steps">
+        <li><span>O: 3n + 2 ≤ 3n + 2n = 5n for all n ≥ 1 → c = 5, g(n) = n → O(n)</span></li>
+        <li><span>Ω: 3n + 2 ≥ 1·n for all n ≥ 1 → c = 1 → Ω(n)</span></li>
+        <li class="res"><span>θ: 1·n ≤ 3n + 2 ≤ 5·n for all n ≥ 1 → c₁ = 1, c₂ = 5 → θ(n)</span></li>
+      </ol></div></details>
+    <details><summary>Q6. Find exact f(n) and O for: for(i=1;i&lt;=n;i++) for(j=1;j&lt;=n;j++) stmt;</summary><div class="body"><p>Outer header n+1, inner header n(n+1), stmt n·n. f(n) = n+1 + n² + n + n² = <span class="ans">2n² + 2n + 1 → O(n²)</span></p></div></details>
+    <details><summary>Q7. Dry run bubble / selection / insertion sort on a given array.</summary><div class="body"><p>Write one row per comparison (bubble), per outer pass (selection), or per i with temp, j, A[j] checks (insertion). Practice: <span class="mono">5 4 3 2 1</span> (worst case) and <span class="mono">1 2 3 4 5</span> (best case: insertion does only n−1 comparisons).</p></div></details>
+    <details><summary>Q8. Prove FindMax is correct using a loop invariant.</summary><div class="body"><p>State the invariant (max contains the maximum of A[1..j−1]), then Initialization (j=2, trivially A[1]), Maintenance (j=k → j=k+1), Termination (j = n+1 → maximum of A[1..n]). See <a href="#li">loop invariant</a>.</p></div></details>
+    <details><summary>Q9. True or false: n² = O(n³), n² = Ω(n³), n log n = θ(n log n), 2ⁿ = O(n²)?</summary><div class="body"><p>True, False, True, False. (O allows bigger, Ω allows smaller, θ only same.)</p></div></details>
+    <details><summary>Q10. Why is the best case of insertion sort O(n) but bubble sort O(n²)?</summary><div class="body"><p>In insertion sort, when the array is sorted the while condition <span class="mono">temp &lt; a[j]</span> fails at once, so the inner body runs 0 times → 5n − 4. Bubble sort (this version, no swap flag) always runs the inner loop i times for every i, so it still does n(n−1)/2 comparisons.</p></div></details>
+    <details><summary>Q11. List the properties of an algorithm.</summary><div class="body"><p>Clear and unambiguous, well-defined inputs, well-defined outputs, finite-ness, feasible, language independent. See <a href="#t1">properties</a>.</p></div></details>
+  </div>
+</section>
+
+</main>
+</div>
+
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const root=document.documentElement;
+  /* dark mode */
+  const mb=$('modeBtn');
+  function setMode(m){root.dataset.mode=m;mb.textContent=m==='dark'?'☀ Light':'☾ Dark';try{localStorage.setItem('aoa-mode',m)}catch(e){}}
+  let saved='light';try{saved=localStorage.getItem('aoa-mode')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}
+  setMode(saved);
+  mb.onclick=()=>setMode(root.dataset.mode==='dark'?'light':'dark');
+
+  /* hide solutions mode */
+  const qb=$('quizBtn');
+  qb.onclick=()=>{const on=document.body.classList.toggle('quiz');qb.setAttribute('aria-pressed',on);qb.textContent=on?'Show solutions':'Hide solutions';document.querySelectorAll('.sol.shown').forEach(s=>s.classList.remove('shown'))};
+  document.addEventListener('click',e=>{if(!document.body.classList.contains('quiz'))return;const s=e.target.closest('.sol');if(s&&!s.classList.contains('shown')){s.classList.add('shown');e.preventDefault()}});
+
+  /* progress */
+  const btns=[...document.querySelectorAll('[data-done]')];
+  let done={};try{done=JSON.parse(localStorage.getItem('aoa-done')||'{}')}catch(e){}
+  function paint(){
+    let n=0;
+    btns.forEach(b=>{const k=b.dataset.done,on=!!done[k];if(on)n++;b.setAttribute('aria-pressed',on);b.textContent=on?'✓ Done':'Mark done';
+      const a=document.querySelector('aside a[data-t="'+k+'"] .tick');if(a)a.textContent=on?'✓':''});
+    $('pbar').style.width=(100*n/btns.length)+'%';$('ptxt').textContent=n+' of '+btns.length+' topics done';
+  }
+  btns.forEach(b=>b.onclick=()=>{const k=b.dataset.done;done[k]=!done[k];try{localStorage.setItem('aoa-done',JSON.stringify(done))}catch(e){}paint()});
+  paint();
+
+  /* active nav */
+  const links=[...document.querySelectorAll('aside a[href^="#"]')];
+  const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+en.target.id))}})},{rootMargin:'-20% 0px -70% 0px'});
+  document.querySelectorAll('main section[id]').forEach(s=>io.observe(s));
+})();
+</script>
+</body>
+</html>
